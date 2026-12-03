@@ -1,3 +1,4 @@
+
 package clinica_medica.model;
 
 import clinica_medica.exceptions.DadosInvalidosException;
@@ -7,22 +8,40 @@ public abstract class Usuario {
     private String nomeUsuario;
     private String email;
     private String senha;
+    private String senhaHash; // NOVO
     private String CPF;
     private String telefone;
     private Genero genero;
-    
-    public Usuario(String nomeUsuario, String email, String senha, String CPF, String telefone, Genero genero) {
+
+    public Usuario(String nomeUsuario, String email, String senha,String CPF, String telefone, Genero genero) {
+        this(nomeUsuario, email, senha, CPF, telefone, genero, null, false);
+    }
+
+    protected Usuario(String nomeUsuario, String email, String senha,String CPF, String telefone, Genero genero,String senhaHash) {
+        this(nomeUsuario, email, senha, CPF, telefone, genero, senhaHash, true);
+    }
+
+    private Usuario(String nomeUsuario, String email, String senha,String CPF, String telefone, Genero genero,String senhaHash, boolean reconstruindo) {
         validarNomeUsuario(nomeUsuario);
         validarEmail(email);
-        validarSenha(senha);
+
+        if (reconstruindo) {
+            if (senha != null || senhaHash == null || senhaHash.isBlank()) {
+                throw new DadosInvalidosException("Hash da senha não informado corretamente!");
+            }
+        } else {
+            validarSenha(senha);
+        }
+
         validarCPF(CPF);
         validarTelefone(telefone);
         validarGenero(genero);
-        
+
         this.nomeUsuario = nomeUsuario.trim().replaceAll("\\s+", " ");
         this.email = email.trim();
-        this.senha = senha;
-        this.CPF = CPF.replaceAll("\\D","");
+        this.senha = reconstruindo ? null : senha;
+        this.senhaHash = reconstruindo ? senhaHash : null;
+        this.CPF = CPF.replaceAll("\\D", "");
         this.telefone = telefone.replaceAll("\\D", "");
         this.genero = genero;
     }
@@ -39,6 +58,10 @@ public abstract class Usuario {
         return senha;
     }
 
+    public String getSenhaHash() {
+        return senhaHash;
+    }
+
     public String getCPF() {
         return CPF;
     }
@@ -51,9 +74,22 @@ public abstract class Usuario {
         return genero;
     }
 
+    public void definirSenhaHash(String senhaHash) {
+        if (this.senha == null) {
+            throw new IllegalStateException("Não existe uma nova senha para gerar o hash!");
+        }
+
+        if (senhaHash == null || senhaHash.isBlank()) {
+            throw new DadosInvalidosException("Hash da senha não informado!");
+        }
+
+        this.senhaHash = senhaHash;
+        this.senha = null;
+    }
+
     public void alterarNomeUsuario(String nomeUsuario) {
         validarNomeUsuario(nomeUsuario);
-        this.nomeUsuario = nomeUsuario.trim().replaceAll("\\s+"," ");
+        this.nomeUsuario = nomeUsuario.trim().replaceAll("\\s+", " ");
     }
 
     public void alterarEmail(String email) {
@@ -64,26 +100,27 @@ public abstract class Usuario {
     public void alterarSenha(String senha) {
         validarSenha(senha);
         this.senha = senha;
+        this.senhaHash = null;
     }
 
     public void alterarTelefone(String telefone) {
         validarTelefone(telefone);
-        this.telefone = telefone.replaceAll("\\D","");
+        this.telefone = telefone.replaceAll("\\D", "");
     }
 
-    public void alterarGenero(Genero genero){
+    public void alterarGenero(Genero genero) {
         validarGenero(genero);
         this.genero = genero;
     }
 
-    private void validarNomeUsuario(String nomeUsuario){
-        if(nomeUsuario == null || nomeUsuario.isBlank()){
+    private void validarNomeUsuario(String nomeUsuario) {
+        if (nomeUsuario == null || nomeUsuario.isBlank()) {
             throw new DadosInvalidosException("O nome não pode ser vazio!");
         }
     }
 
-    private void validarEmail(String email){
-        if(email == null || email.isBlank()){
+    private void validarEmail(String email) {
+        if (email == null || email.isBlank()) {
             throw new DadosInvalidosException("O email não pode ser vazio!");
         }
 
@@ -91,42 +128,47 @@ public abstract class Usuario {
 
         String regex = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
 
-        if(!email.matches(regex)){
+        if (!email.matches(regex)) {
             throw new DadosInvalidosException("Formato de email inválido!");
         }
     }
 
-    private void validarSenha(String senha){
+    private void validarSenha(String senha) {
         String regex = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@#$%&*!?_-])[A-Za-z\\d@#$%&*!?_-]{8,}$";
-        if(senha==null || !senha.matches(regex)){
-            throw new DadosInvalidosException("A senha deve conter pelo menos 8 caracteres!");
+
+        if (senha == null || !senha.matches(regex)) {
+            throw new DadosInvalidosException(
+                "A senha deve conter pelo menos 8 caracteres!"
+            );
         }
     }
 
-    private void validarCPF(String CPF){
-        if(CPF==null){
+    private void validarCPF(String CPF) {
+        if (CPF == null) {
             throw new DadosInvalidosException("CPF não informado!");
         }
 
-        CPF = CPF.replaceAll("\\D","");
+        CPF = CPF.replaceAll("\\D", "");
 
-        if(CPF.length()!=11){
+        if (CPF.length() != 11) {
             throw new DadosInvalidosException("O CPF deve ter 11 dígitos!");
         }
 
-        if(CPF.matches("(\\d)\\1{10}")){
+        if (CPF.matches("(\\d)\\1{10}")) {
             throw new DadosInvalidosException("CPF inválido!");
         }
 
         int primeiroDigito = calcularDigitoCPF(CPF, 9);
         int segundoDigito = calcularDigitoCPF(CPF, 10);
 
-        if(CPF.charAt(9) - '0' != primeiroDigito || CPF.charAt(10) - '0' != segundoDigito){
-            throw new DadosInvalidosException("O CPF possui digítos verificadores inválidos");
+        if (CPF.charAt(9) - '0' != primeiroDigito
+                || CPF.charAt(10) - '0' != segundoDigito) {
+            throw new DadosInvalidosException(
+                "O CPF possui digítos verificadores inválidos"
+            );
         }
-        
     }
-    
+
     private void validarTelefone(String telefone) {
         if (telefone == null) {
             throw new DadosInvalidosException("Telefone não informado!");
@@ -135,12 +177,14 @@ public abstract class Usuario {
         String numeros = telefone.replaceAll("\\D", "");
 
         if (numeros.length() != 10 && numeros.length() != 11) {
-            throw new DadosInvalidosException("Telefone deve possuir DDD e número válido!");
+            throw new DadosInvalidosException(
+                "Telefone deve possuir DDD e número válido!"
+            );
         }
     }
 
-    private void validarGenero(Genero genero){
-        if(genero == null){
+    private void validarGenero(Genero genero) {
+        if (genero == null) {
             throw new DadosInvalidosException("Informe seu genêro!");
         }
     }
@@ -156,5 +200,4 @@ public abstract class Usuario {
 
         return resto == 10 ? 0 : resto;
     }
-
 }
