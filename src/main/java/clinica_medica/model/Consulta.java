@@ -193,7 +193,7 @@ public class Consulta {
             throw new DadosInvalidosException("Valor não informado!");
         }
 
-        if(valorCobrado.compareTo(BigDecimal.ZERO)<0){
+        if(valorCobrado.compareTo(BigDecimal.ZERO)<=0){
             throw new DadosInvalidosException("O valor da consulta não pode ser negativo!");
         }
     }
