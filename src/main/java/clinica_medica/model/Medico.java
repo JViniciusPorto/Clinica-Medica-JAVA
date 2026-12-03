@@ -60,6 +60,9 @@ public class Medico extends Usuario{
     }
 
     public boolean aceitaPlano(PlanoSaude planoSaude){
+        if(planoSaude == null){
+            throw new DadosInvalidosException("Nenhum plano informado!");
+        }
         return planosAceitos.contains(planoSaude);
     }
 
