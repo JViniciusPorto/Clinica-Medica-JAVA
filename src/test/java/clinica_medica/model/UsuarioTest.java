@@ -3,6 +3,7 @@ package clinica_medica.model;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.time.LocalDate;
@@ -28,6 +29,7 @@ public class UsuarioTest {
         assertEquals("52998224725", usuario.getCPF());
         assertEquals("85989860278", usuario.getTelefone());
         assertEquals(Genero.MASCULINO, usuario.getGenero());
+        assertNull(usuario.getSenhaHash());
     } 
     //testes para verificar as operações com o atributo nomeUsuario
     @Test 
@@ -418,6 +420,44 @@ public class UsuarioTest {
             DadosInvalidosException.class, 
             () -> new Paciente("Arthur", "arthur@gmail.com", "123Abcd!", "52998224725", "85989860278", null, LocalDate.of(2005, 05, 10), PlanoSaude.HAPVIDA)
         );
-    
+    }
+
+    @Test 
+    void deveArmazenarHashERemoverSenhaEmTextoPuro(){
+        usuario = new Paciente("Arthur", "arthur@gmail.com", "123Abcd!", "52998224725", "85989860278", Genero.MASCULINO, LocalDate.of(2005, 5, 10), PlanoSaude.HAPVIDA);
+        usuario.definirSenhaHash("hash-de-teste");
+        assertNull(usuario.getSenha());
+        assertEquals("hash-de-teste", usuario.getSenhaHash());
+    }
+
+    @Test
+    void naoDeveAceitarHashVazio() {
+        usuario = new Paciente("Arthur", "arthur@gmail.com", "123Abcd!", "52998224725", "85989860278", Genero.MASCULINO, LocalDate.of(2005, 5, 10), PlanoSaude.HAPVIDA);
+
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> usuario.definirSenhaHash("")
+        );
+    }
+
+    @Test
+    void naoDevePermitirDefinirHashNovamente() {
+        usuario = new Paciente("Arthur", "arthur@gmail.com", "123Abcd!", "52998224725", "85989860278", Genero.MASCULINO, LocalDate.of(2005, 5, 10), PlanoSaude.HAPVIDA);
+
+        usuario.definirSenhaHash("hash-de-teste");
+
+        assertThrows(IllegalStateException.class,
+            () -> usuario.definirSenhaHash("outro-hash"));
+    }
+
+    @Test
+    void deveInvalidarHashAoAlterarSenha() {
+        usuario = new Paciente("Arthur", "arthur@gmail.com", "123Abcd!", "52998224725", "85989860278", Genero.MASCULINO, LocalDate.of(2005, 5, 10), PlanoSaude.HAPVIDA);
+
+        usuario.definirSenhaHash("hash-antigo");
+        usuario.alterarSenha("456Abcd!");
+
+        assertEquals("456Abcd!", usuario.getSenha());
+        assertNull(usuario.getSenhaHash());
     }
 }
