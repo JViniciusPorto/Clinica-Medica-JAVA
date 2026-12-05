@@ -35,6 +35,23 @@ public class Medico extends Usuario{
         this.avaliacoesRecebidas = new ArrayList<>();
     }
 
+    public Medico(String nomeUsuario, String email, String senha, String CPF, String telefone, Genero genero,
+            String senhaHash, Especialidade especialidade, Set<PlanoSaude> planosAceitos, BigDecimal valorBase){
+        super(nomeUsuario, email, senhaHash, CPF, telefone, genero, senhaHash);
+
+        validarEspecialidade(especialidade);
+        this.especialidade = especialidade;
+
+        validarPlanosAceitos(planosAceitos);
+        this.planosAceitos = new HashSet<>(planosAceitos);
+
+        validarValorBase(valorBase);
+        this.valorBase = valorBase;
+
+        adicionarPlanoAceito(PlanoSaude.NAO_TENHO);
+        this.avaliacoesRecebidas = new ArrayList<>();
+    }
+
     public boolean adicionarPlanoAceito(PlanoSaude planoSaude){
         if(planoSaude == null){
             throw new DadosInvalidosException("Nenhum plano de saúde informado!");
