@@ -37,7 +37,7 @@ public class Medico extends Usuario{
 
     public Medico(String nomeUsuario, String email, String senha, String CPF, String telefone, Genero genero,
             String senhaHash, Especialidade especialidade, Set<PlanoSaude> planosAceitos, BigDecimal valorBase){
-        super(nomeUsuario, email, senhaHash, CPF, telefone, genero, senhaHash);
+        super(nomeUsuario, email, senha, CPF, telefone, genero, senhaHash);
 
         validarEspecialidade(especialidade);
         this.especialidade = especialidade;

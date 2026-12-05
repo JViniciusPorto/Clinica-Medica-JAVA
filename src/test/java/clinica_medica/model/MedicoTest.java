@@ -1,7 +1,9 @@
 package clinica_medica.model;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
@@ -20,6 +22,7 @@ import clinica_medica.model.enums.Genero;
 import clinica_medica.model.enums.PlanoSaude;
 import clinica_medica.model.especialidade.CardioLogia;
 import clinica_medica.model.especialidade.Dermatologia;
+import clinica_medica.model.especialidade.Especialidade;
 
 public class MedicoTest {
     @Test 
@@ -149,6 +152,45 @@ public class MedicoTest {
         assertThrows(
             DadosInvalidosException.class,
             () -> medico.removerPlano(plano)
+        );
+    }
+
+    @Test 
+    void deveCriarObjetoQuandoUsadoSenhaHash(){
+        Set<PlanoSaude> planos = new HashSet<>();
+        planos.add(PlanoSaude.BRADESCO);
+        planos.add(PlanoSaude.HAPVIDA);
+        BigDecimal valorBase = new BigDecimal("100.0");
+        
+        assertDoesNotThrow(
+            () -> new Medico("Arthur", "arthur@gmail.com", null, "31689702044", "85989860278", Genero.MASCULINO, "senha-hash", new CardioLogia(), planos, valorBase)
+        );
+
+        Medico medico = new Medico("Arthur", "arthur@gmail.com", null, "31689702044", "85989860278", Genero.MASCULINO, "senha-hash", new CardioLogia(), planos, valorBase);
+        assertNull(medico.getSenha());
+        assertEquals("senha-hash", medico.getSenhaHash());
+    }
+
+    static Stream<Arguments> inicializacoesInvalidas(){
+        Set<PlanoSaude> planos = new HashSet<>();
+        planos.add(PlanoSaude.BRADESCO);
+        planos.add(PlanoSaude.HAPVIDA);
+        BigDecimal valorBase = new BigDecimal("100.0");
+        
+        return Stream.of(
+            Arguments.of("Arthur","arthur@gmail.com","123Abcd!","31689702044","85989860278",Genero.MASCULINO,"senha-hash",new CardioLogia(),planos,valorBase),
+            Arguments.of("Arthur","arthur@gmail.com",null,"31689702044","85989860278",Genero.MASCULINO,null,new CardioLogia(),planos,valorBase),
+            Arguments.of("Arthur","arthur@gmail.com",null,"31689702044","85989860278",Genero.MASCULINO,"    ",new CardioLogia(),planos,valorBase),
+            Arguments.of("Arthur","arthur@gmail.com",null,"31689702044","85989860278",Genero.MASCULINO,"",new CardioLogia(),planos,valorBase)
+        );
+    }
+
+    @ParameterizedTest 
+    @MethodSource("inicializacoesInvalidas")
+    void deveLancarExcecaoQuandoIncializacaoInvalida(String nome, String email, String senha, String cpf, String telefone, Genero genero, String senhaHash, Especialidade especialidade, Set<PlanoSaude> planos, BigDecimal valorBase){
+        assertThrows(
+            DadosInvalidosException.class, 
+            () -> new Medico(nome, email, senha, cpf, telefone, genero, senhaHash, especialidade, planos, valorBase)
         );
     }
 }
