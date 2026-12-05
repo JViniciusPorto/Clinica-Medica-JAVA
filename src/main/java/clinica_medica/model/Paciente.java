@@ -23,6 +23,20 @@ public class Paciente extends Usuario{
         this.prontuario = new Prontuario();
     }
 
+    public Paciente(String nomeUsuario, String email, String senha,
+        String CPF, String telefone, Genero genero, String senhaHash,
+        LocalDate dataNascimento, PlanoSaude planoSaude) {
+
+        super(nomeUsuario, email, senha, CPF, telefone, genero, senhaHash);
+
+        validarDataNascimento(dataNascimento);
+        validarPlanoSaude(planoSaude);
+
+        this.dataNascimento = dataNascimento;
+        this.planoSaude = planoSaude;
+        this.prontuario = new Prontuario();
+    }
+
     public LocalDate getDataNascimento() {
         return dataNascimento;
     }
