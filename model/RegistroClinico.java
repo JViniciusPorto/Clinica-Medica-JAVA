@@ -32,6 +32,20 @@ public final class RegistroClinico {
         this.valor = c.getValorCobrado();
     }
 
+    private RegistroClinico(String cpfMedico, String cpfPaciente, String nomeMedico, LocalDate data, String sintomas, String diagnostico, String tratamento, String medicamentos, String exames, String observacoes, BigDecimal valor) {
+        this.cpfMedico = cpfMedico;
+        this.cpfPaciente = cpfPaciente;
+        this.nomeMedico = nomeMedico;
+        this.data = data;
+        this.sintomas = sintomas;
+        this.diagnostico = diagnostico;
+        this.tratamento = tratamento;
+        this.medicamentos = medicamentos;
+        this.exames = exames;
+        this.observacoes = observacoes;
+        this.valor = valor;
+    }
+
     public static RegistroClinico de(Consulta consulta){
         if (consulta == null) {
             throw new DadosInvalidosException("A consulta não pode estar vazia!");
@@ -40,6 +54,10 @@ public final class RegistroClinico {
             throw new DadosInvalidosException("Não é possível registrar uma consulta não realizada!");
         }
         return new RegistroClinico(consulta);
+    }
+
+    public static RegistroClinico restaurar(String cpfMedico, String cpfPaciente, String nomeMedico, LocalDate data, String sintomas, String diagnostico, String tratamento, String medicamentos, String exames, String observacoes, BigDecimal valor) {
+        return new RegistroClinico(cpfMedico, cpfPaciente, nomeMedico, data, sintomas, diagnostico, tratamento, medicamentos, exames, observacoes, valor);
     }
 
     public String getCpfMedico(){ 
@@ -81,13 +99,14 @@ public final class RegistroClinico {
         if (this == o) return true;
         if (!(o instanceof RegistroClinico)) return false;
         RegistroClinico r = (RegistroClinico) o;
-        return cpfMedico.equals(r.cpfMedico)
-                && cpfPaciente.equals(r.cpfPaciente)
-                && data.equals(r.data);
+        return cpfMedico.equals(r.cpfMedico) && cpfPaciente.equals(r.cpfPaciente) && data.equals(r.data);
     }
 
     @Override
     public int hashCode(){
         return Objects.hash(cpfMedico, cpfPaciente, data);
     }
+
+
+
 }

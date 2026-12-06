@@ -3,17 +3,23 @@ import java.util.ArrayList;
 import java.util.List;
 import clinica_medica.exceptions.DadosInvalidosException;
 
-public class Prontuario {
+public class Prontuario{
     private final List<RegistroClinico> registros;
 
-    public Prontuario(){
+    public Prontuario() {
         registros = new ArrayList<>();
     }
 
     public void adicionarConsulta(Consulta consulta){
-        RegistroClinico registro = RegistroClinico.de(consulta);
+        adicionarRegistro(RegistroClinico.de(consulta));
+    }
+
+    public void adicionarRegistro(RegistroClinico registro){
+        if (registro == null) {
+           throw new DadosInvalidosException("O registro não pode estar vazio!");
+        }
         if (registros.contains(registro)) {
-            throw new DadosInvalidosException("Essa consulta já foi adicionada ao prontuário!");
+           throw new DadosInvalidosException("Essa consulta já foi adicionada ao prontuário!");
         }
         registros.add(registro);
     }
@@ -21,4 +27,6 @@ public class Prontuario {
     public List<RegistroClinico> getRegistros(){
         return List.copyOf(registros);
     }
+
+    
 }

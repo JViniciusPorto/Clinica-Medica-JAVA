@@ -62,4 +62,12 @@ public class Conta{
     public LocalDate getDataPagamento(){ 
         return dataPagamento;
      }
+
+    public static Conta restaurar(Paciente paciente, Consulta consulta, SituacaoPagamento situacao, LocalDate dataPagamento) {
+        Conta conta = new Conta(paciente, consulta);
+        conta.situacao = situacao;
+        conta.dataPagamento = dataPagamento;
+        return conta;
+    }
+
 }
