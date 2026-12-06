@@ -35,7 +35,6 @@ import java.util.stream.Collectors;
 
 public class UsuarioRepository {
 
-    private final Path diretorioBase;
     private final Path diretorioMedicos;
     private final Path diretorioPacientes;
     private final Path arquivoIndice;
@@ -45,12 +44,10 @@ public class UsuarioRepository {
     }
 
     public UsuarioRepository(Path diretorioBase) {
-        this.diretorioBase = diretorioBase;
         this.diretorioMedicos = diretorioBase.resolve("medicos");
         this.diretorioPacientes = diretorioBase.resolve("pacientes");
         this.arquivoIndice = diretorioBase.resolve("indice_usuarios.txt");
     }
-
 
     public void salvarDadosGeraisUsuario(Usuario usuario) throws IOException {
 
