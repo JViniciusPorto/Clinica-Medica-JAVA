@@ -15,22 +15,25 @@ public class ContaRepositorioArquivo implements ContaRepositorio{
     private final Path arquivoContas;
     private final List<Conta> contas = new ArrayList<>();
 
-    public ContaRepositorioArquivo(ConsultaRepositorio consultas){
+     public ContaRepositorioArquivo(ConsultaRepository consultas) {
         this(Path.of("data"), consultas);
     }
-    public ContaRepositorioArquivo(Path diretorioBase, ConsultaRepositorio consultas){
+
+    public ContaRepositorioArquivo(Path diretorioBase, ConsultaRepository consultas) {
         this.diretorioContas = diretorioBase.resolve("contas");
         this.arquivoContas = diretorioContas.resolve("contas.txt");
-        List<Consulta> todas = consultas.listarTodas();
 
-        for (Map<String, String> b : ArquivoChaveValor.lerBlocos(arquivoContas)){
+        for (Map<String, String> b : ArquivoChaveValor.lerBlocos(arquivoContas)) {
             String cpfMedico = ArquivoChaveValor.obrigatorio(b, "cpfMedico");
             String cpfPaciente = ArquivoChaveValor.obrigatorio(b, "cpfPaciente");
             LocalDate data = LocalDate.parse(ArquivoChaveValor.obrigatorio(b, "dataConsulta"));
             SituacaoPagamento situacao = SituacaoPagamento.valueOf(ArquivoChaveValor.obrigatorio(b, "situacao"));
             String pagamento = b.get("dataPagamento");
-            Consulta consulta = todas.stream().filter(c -> c.getMedico().getCPF().equals(cpfMedico) && c.getPaciente().getCPF().equals(cpfPaciente) && c.getData().equals(data)).findFirst().orElseThrow(() -> new PersistenciaException("Consulta da conta não encontrada (médico " + cpfMedico + ", paciente " + cpfPaciente + ", data " + data + ")"));
-             contas.add(Conta.restaurar(consulta.getPaciente(), consulta, situacao, pagamento == null ? null : LocalDate.parse(pagamento)));
+            Consulta consulta = consultas.buscar(cpfMedico, cpfPaciente, data);
+            if (consulta == null) {
+                throw new PersistenciaException("Consulta da conta não encontrada (médico " + cpfMedico + ", paciente " + cpfPaciente + ", data " + data + ")");
+            }
+            contas.add(Conta.restaurar(consulta.getPaciente(), consulta, situacao, pagamento == null ? null : LocalDate.parse(pagamento)));
         }
     }
 

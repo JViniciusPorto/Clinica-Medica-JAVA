@@ -7,9 +7,10 @@ import clinica_medica.model.Consulta;
 import clinica_medica.model.Conta;
 import clinica_medica.model.Paciente;
 import clinica_medica.model.enums.PlanoSaude;
+import clinica_medica.model.enums.SituacaoPagamento;
 import clinica_medica.repository.ContaRepositorio;
 
-public class ContaService {
+public class ContaService{
     private final ContaRepositorio repositorio;
 
     public ContaService(ContaRepositorio repositorio){
@@ -17,7 +18,7 @@ public class ContaService {
     }
 
     public Optional<Conta> gerarContaSeNecessario(Consulta consulta){
-        if (consulta == null) {
+        if (consulta == null){
             throw new DadosInvalidosException("Consulta não informada!");
         }
         Paciente paciente = consulta.getPaciente();
@@ -33,17 +34,32 @@ public class ContaService {
     }
 
     public List<Conta> listarContas(Paciente paciente){
+        if (paciente == null){
+            throw new DadosInvalidosException("Paciente não informado!");
+        }
         return repositorio.listarPorPaciente(paciente.getCPF());
     }
 
-    public void pagar(Paciente solicitante, Conta conta){
-        if (solicitante == null || conta == null) {
-         throw new DadosInvalidosException("Paciente ou conta não informados!");
+    public List<Conta> listarPorSituacao(Paciente paciente, SituacaoPagamento situacao){
+        if (situacao == null){
+            throw new DadosInvalidosException("Situação não informada!");
         }
-        if (!conta.getPaciente().getCPF().equals(solicitante.getCPF())){
-         throw new AcessoNegadoException("Você só pode pagar as suas próprias contas!");
+        return listarContas(paciente).stream().filter(c -> c.getSituacao() == situacao).toList();
+    }
+
+    public void pagar(Paciente solicitante, Conta conta) {
+        if (solicitante == null || conta == null) {
+            throw new DadosInvalidosException("Paciente ou conta não informados!");
+        }
+        if (!conta.getPaciente().getCPF().equals(solicitante.getCPF())) {
+            throw new AcessoNegadoException("Você só pode pagar as suas próprias contas!");
         }
         conta.pagar();
-        repositorio.salvar(conta);
+        try {
+            repositorio.salvar(conta);
+        } catch (RuntimeException e) {
+            conta.desfazerPagamento(); 
+            throw e;
+        }
     }
 }

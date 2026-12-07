@@ -44,6 +44,11 @@ public class Conta{
         dataPagamento = LocalDate.now();
     }
 
+    public void desfazerPagamento() {
+        this.situacao = SituacaoPagamento.PENDENTE;
+        this.dataPagamento = null;
+    }
+
     public boolean estaPaga(){ 
         return situacao == SituacaoPagamento.PAGA;
      }
