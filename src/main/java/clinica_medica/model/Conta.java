@@ -63,8 +63,20 @@ public class Conta{
         return dataPagamento;
      }
 
-    public static Conta restaurar(Paciente paciente, Consulta consulta, SituacaoPagamento situacao, LocalDate dataPagamento) {
-        Conta conta = new Conta(paciente, consulta);
+        public static Conta restaurar(Paciente paciente, Consulta consulta, SituacaoPagamento situacao, LocalDate dataPagamento) {
+            if (situacao == null) {
+            throw new DadosInvalidosException("Situação do pagamento não informada!");
+        }
+            if (situacao == SituacaoPagamento.PAGO && dataPagamento == null) {
+            throw new DadosInvalidosException("Conta paga precisa ter data de pagamento!");
+        }
+            if (situacao == SituacaoPagamento.PENDENTE && dataPagamento != null) {
+            throw new DadosInvalidosException("Conta pendente não pode ter data de pagamento!");
+        }
+            if (dataPagamento != null && dataPagamento.isAfter(LocalDate.now())) {
+            throw new DadosInvalidosException("Data de pagamento no futuro!");
+        }
+        Conta conta = new Conta(paciente, consulta); // valida paciente, consulta e valor
         conta.situacao = situacao;
         conta.dataPagamento = dataPagamento;
         return conta;

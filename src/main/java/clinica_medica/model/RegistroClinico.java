@@ -57,7 +57,29 @@ public final class RegistroClinico {
     }
 
     public static RegistroClinico restaurar(String cpfMedico, String cpfPaciente, String nomeMedico, LocalDate data, String sintomas, String diagnostico, String tratamento, String medicamentos, String exames, String observacoes, BigDecimal valor) {
-        return new RegistroClinico(cpfMedico, cpfPaciente, nomeMedico, data, sintomas, diagnostico, tratamento, medicamentos, exames, observacoes, valor);
+        exigirTexto(cpfMedico, "CPF do médico");
+        exigirTexto(cpfPaciente, "CPF do paciente");
+        exigirTexto(nomeMedico, "Nome do médico");
+        exigirTexto(sintomas, "Sintomas");
+        exigirTexto(diagnostico, "Diagnóstico");
+        exigirTexto(tratamento, "Tratamento");
+        exigirTexto(medicamentos, "Medicamentos");
+        exigirTexto(exames, "Exames");
+        exigirTexto(observacoes, "Observações");
+        if (data == null) {
+            throw new DadosInvalidosException("Data não informada no registro!");
+        }
+        if (valor == null || valor.compareTo(BigDecimal.ZERO) < 0) {
+            throw new DadosInvalidosException("Valor inválido no registro!");
+        }
+        return new RegistroClinico(cpfMedico, cpfPaciente, nomeMedico, data, sintomas, diagnostico,
+                tratamento, medicamentos, exames, observacoes, valor);
+    }
+
+    private static void exigirTexto(String texto, String campo) {
+        if (texto == null || texto.isBlank()) {
+            throw new DadosInvalidosException(campo + " não pode estar vazio no registro!");
+        }
     }
 
     public String getCpfMedico(){ 
