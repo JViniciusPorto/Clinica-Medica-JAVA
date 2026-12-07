@@ -2,6 +2,7 @@ package clinica_medica.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Objects;
 
 import clinica_medica.exceptions.ConsultaInvalidaException;
 import clinica_medica.exceptions.DadosInvalidosException;
@@ -23,18 +24,43 @@ public class Consulta {
     private Avaliacao avaliacao;
 
     public Consulta(Medico medico, Paciente paciente, LocalDate data, BigDecimal valorCobrado) {
-        validarMedico(medico);
-        validarPaciente(paciente);
-        validarData(data);
-        validarValorCobrado(valorCobrado);
-
-        this.medico = medico;
-        this.paciente = paciente;
-        this.data = data;
-        this.valorCobrado = valorCobrado;
-        this.estado = EstadoConsulta.AGENDADA;
+        this(medico, paciente, data, valorCobrado,null,null, null, null, null, null, null, false);
     }
 
+    public Consulta(Medico medico, Paciente paciente, LocalDate data, BigDecimal valorCobrado,
+        EstadoConsulta estado, String sintomas, String diagnostico, String tratamento,
+        String medicamentos, String exames, String observacoes, boolean reconstruido){
+        validarMedico(medico);
+        validarPaciente(paciente);
+        validarValorCobrado(valorCobrado);
+        if(reconstruido){
+           if(data == null){
+                throw new DadosInvalidosException("Data não informada!");
+           }
+
+           if(estado == null){
+            throw new DadosInvalidosException("Estado de consulta não informado!");
+           }
+
+           validarDadosMedicos(sintomas, diagnostico, tratamento, medicamentos, exames, observacoes);
+           this.data = data;
+           this.estado = estado;
+           this.sintomas = sintomas;
+           this.diagnostico = diagnostico;
+           this.tratamento = tratamento;
+           this.medicamentos = medicamentos;
+           this.exames = exames;
+           this.observacoes = observacoes;
+        }else{
+            validarData(data);
+            this.data = data;
+            this.estado = EstadoConsulta.AGENDADA;
+        }
+        this.medico = medico;
+        this.paciente = paciente;
+        this.valorCobrado = valorCobrado;
+    }
+    
     
     public Medico getMedico() {
         return medico;
@@ -119,7 +145,7 @@ public class Consulta {
     }
 
     //fazer alguns testes, pois há uma situação em que o código quebra!
-    public void associarAvaliacao(Avaliacao avaliacao) {
+    void associarAvaliacao(Avaliacao avaliacao) {
         if (avaliacao == null) {
             throw new DadosInvalidosException("Nenhuma avaliação informada!");
         }
@@ -132,7 +158,7 @@ public class Consulta {
             throw new DadosInvalidosException("Esta consulta já possui uma avaliação!");
         }
 
-        if (avaliacao.getConsulta() != this) {
+        if (!this.equals(avaliacao.getConsulta())) {
             throw new DadosInvalidosException("A avaliação não pertence a esta consulta!");
         }
 
@@ -193,8 +219,23 @@ public class Consulta {
             throw new DadosInvalidosException("Valor não informado!");
         }
 
-        if(valorCobrado.compareTo(BigDecimal.ZERO)<=0){
+        if(valorCobrado.compareTo(BigDecimal.ZERO)<0){
             throw new DadosInvalidosException("O valor da consulta não pode ser negativo!");
         }
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if(this == obj) return true;
+        if(!(obj instanceof Consulta)) return false;
+        Consulta consulta = (Consulta)obj;
+        return this.medico.equals(consulta.getMedico()) && 
+        this.paciente.getCPF().equals(consulta.getPaciente().getCPF()) && 
+        this.data.equals(consulta.getData());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(medico.getCPF(),paciente.getCPF(),data);
     }
 }

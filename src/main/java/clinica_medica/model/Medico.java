@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 import clinica_medica.exceptions.DadosInvalidosException;
@@ -96,7 +97,7 @@ public class Medico extends Usuario{
             throw new DadosInvalidosException("Nenhuma avaliação informada!");
         }
 
-        if (avaliacao.getConsulta().getMedico() != this) {
+        if (!(this.equals(avaliacao.getConsulta().getMedico()))) {
             throw new DadosInvalidosException("Essa avaliação não pertence a este médico!");
         }
 
@@ -151,5 +152,18 @@ public class Medico extends Usuario{
         if(valorBase == null || valorBase.compareTo(BigDecimal.ZERO)<=0){
             throw new DadosInvalidosException("Valor base inválido!");
         }
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if(this == obj) return true;
+        if(!(obj instanceof Medico)) return false;
+        Medico medico = (Medico)obj;
+        return this.getCPF().equals(medico.getCPF());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.getCPF());
     }
 }

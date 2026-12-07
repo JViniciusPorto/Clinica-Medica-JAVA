@@ -5,9 +5,9 @@ import clinica_medica.model.enums.EstadoConsulta;
 
 public class Avaliacao {
 
-    private Consulta consulta;
-    private String texto;
-    private int nota;
+    private final Consulta consulta;
+    private final String texto;
+    private final int nota;
 
     public Avaliacao(Consulta consulta, String texto, int nota) {
         validarConsulta(consulta);
