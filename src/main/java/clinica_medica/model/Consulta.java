@@ -42,7 +42,13 @@ public class Consulta {
             throw new DadosInvalidosException("Estado de consulta não informado!");
            }
 
-           validarDadosMedicos(sintomas, diagnostico, tratamento, medicamentos, exames, observacoes);
+           if (estado == EstadoConsulta.REALIZADA) {
+                validarDadosMedicos(sintomas, diagnostico, tratamento, medicamentos, exames, observacoes);
+           } else if (sintomas != null || diagnostico != null || tratamento != null
+                    || medicamentos != null || exames != null || observacoes != null) {
+                throw new DadosInvalidosException(
+                        "Consultas não realizadas não devem possuir dados clínicos.");
+           }
            this.data = data;
            this.estado = estado;
            this.sintomas = sintomas;
