@@ -117,6 +117,37 @@ public class UsuarioRepository {
         }
     }
 
+    /**
+     * Busca um usuário pelo CPF, reconstruindo o objeto a partir dos arquivos.
+     * Retorna null quando não existe registro para o CPF informado.
+     */
+    public Usuario buscarPorCPF(String cpf) throws IOException {
+        if (cpf == null || cpf.isBlank()) {
+            throw new IllegalArgumentException("CPF não informado.");
+        }
+
+        inicializarArquivos();
+        String[] registroIndice = buscarRegistroNoIndicePorCPF(cpf);
+
+        if (registroIndice == null) {
+            return null;
+        }
+
+        String tipoUsuario = registroIndice[3];
+        Path diretorioUsuario = switch (tipoUsuario) {
+            case "medico" -> diretorioMedicos.resolve(cpf);
+            case "paciente" -> diretorioPacientes.resolve(cpf);
+            default -> throw new IOException("Tipo de usuário desconhecido no índice.");
+        };
+
+        Path arquivoDados = diretorioUsuario.resolve("dados.txt");
+        if (Files.notExists(arquivoDados) || !Files.isRegularFile(arquivoDados)) {
+            throw new IOException("Arquivo de dados do usuário não encontrado para o CPF " + cpf + ".");
+        }
+
+        return reconstruirUsuario(lerDadosGerais(arquivoDados), registroIndice);
+    }
+
     public Usuario autenticarUsuario(String email, String senha) throws IOException {
 
         if (email == null || email.isBlank() || senha == null || senha.isBlank()) {
