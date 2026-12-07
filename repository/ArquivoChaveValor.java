@@ -10,16 +10,16 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+
 import clinica_medica.exceptions.PersistenciaException;
 
 final class ArquivoChaveValor {
     private ArquivoChaveValor() {}
 
-    static List<Map<String, String>> lerBlocos(Path arquivo){
+    static List<Map<String, String>> lerBlocos(Path arquivo) {
         List<Map<String, String>> blocos = new ArrayList<>();
-        if (!Files.exists(arquivo)) {
-            return blocos; // primeira execução: ainda não há nada salvo
-        }
+        if (!Files.exists(arquivo)) return blocos;
+
         try {
             Map<String, String> atual = new LinkedHashMap<>();
             for (String linha : Files.readAllLines(arquivo, StandardCharsets.UTF_8)) {
@@ -30,22 +30,31 @@ final class ArquivoChaveValor {
                     }
                     continue;
                 }
+
                 String[] partes = linha.split("=", 2);
                 if (partes.length != 2) {
                     throw new PersistenciaException("Linha inválida em " + arquivo + ": " + linha);
                 }
-                atual.put(partes[0].trim(), desescapar(partes[1]));
+
+                String chave = partes[0].trim();
+                if (chave.isBlank() || atual.containsKey(chave)) {
+                    throw new PersistenciaException("Chave vazia ou duplicada em " + arquivo + ": " + chave);
+                }
+                atual.put(chave, desescapar(partes[1]));
             }
-            if (!atual.isEmpty()) {
-                blocos.add(atual);
-            }
+
+            if (!atual.isEmpty()) blocos.add(atual);
         } catch (IOException e) {
             throw new PersistenciaException("Falha ao ler o arquivo " + arquivo + ": " + e.getMessage());
         }
         return blocos;
     }
 
-    static void gravarBlocos(Path arquivo, List<Map<String, String>> blocos){
+    /**
+     * Grava todos os blocos usando arquivo temporário. O conteúdo anterior é
+     * mantido em memória para recuperação caso a substituição falhe.
+     */
+    static void gravarBlocos(Path arquivo, List<Map<String, String>> blocos) {
         List<String> linhas = new ArrayList<>();
         for (Map<String, String> bloco : blocos) {
             for (Map.Entry<String, String> e : bloco.entrySet()) {
@@ -53,51 +62,85 @@ final class ArquivoChaveValor {
                     linhas.add(e.getKey() + "=" + escapar(e.getValue()));
                 }
             }
-            linhas.add(""); // linha em branco separa os registros
+            linhas.add("");
         }
 
         Path temporario = arquivo.resolveSibling(arquivo.getFileName() + ".tmp");
+        Path restauracao = arquivo.resolveSibling(arquivo.getFileName() + ".rollback.tmp");
+        byte[] conteudoAnterior = null;
+        boolean arquivoExistia = false;
+
         try {
-            if (arquivo.getParent() != null){
-                Files.createDirectories(arquivo.getParent());
-            }
-            
+            if (arquivo.getParent() != null) Files.createDirectories(arquivo.getParent());
+
+            arquivoExistia = Files.exists(arquivo);
+            if (arquivoExistia) conteudoAnterior = Files.readAllBytes(arquivo);
+
             Files.write(temporario, linhas, StandardCharsets.UTF_8);
-            try{
-                Files.move(temporario, arquivo, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-            } catch (AtomicMoveNotSupportedException e){
-                Files.move(temporario, arquivo, StandardCopyOption.REPLACE_EXISTING);
-            }
-        } catch (IOException e) {
-            try{
+            moverSubstituindo(temporario, arquivo);
+        } catch (IOException | RuntimeException falha) {
+            try {
                 Files.deleteIfExists(temporario);
-            } catch (IOException ignorado){
-                
+
+                if (arquivoExistia) {
+                    Files.write(restauracao, conteudoAnterior);
+                    moverSubstituindo(restauracao, arquivo);
+                } else {
+                    Files.deleteIfExists(arquivo);
+                }
+            } catch (IOException | RuntimeException erroRollback) {
+                falha.addSuppressed(erroRollback);
+            } finally {
+                try {
+                    Files.deleteIfExists(temporario);
+                    Files.deleteIfExists(restauracao);
+                } catch (IOException erroLimpeza) {
+                    falha.addSuppressed(erroLimpeza);
+                }
             }
-            throw new PersistenciaException("Falha ao gravar o arquivo " + arquivo + ": " + e.getMessage());
+
+            throw new PersistenciaException(
+                    "Falha ao gravar o arquivo " + arquivo + ": " + falha.getMessage());
+        } finally {
+            try {
+                Files.deleteIfExists(temporario);
+            } catch (IOException e) {
+                // Se a gravação principal já falhou, a exceção principal será reportada.
+                // Um .tmp remanescente não substitui nem apaga o arquivo válido.
+            }
         }
     }
 
-    static String obrigatorio(Map<String, String> bloco, String campo){
+    private static void moverSubstituindo(Path origem, Path destino) throws IOException {
+        try {
+            Files.move(origem, destino,
+                    StandardCopyOption.ATOMIC_MOVE,
+                    StandardCopyOption.REPLACE_EXISTING);
+        } catch (AtomicMoveNotSupportedException e) {
+            Files.move(origem, destino, StandardCopyOption.REPLACE_EXISTING);
+        }
+    }
+
+    static String obrigatorio(Map<String, String> bloco, String campo) {
         String valor = bloco.get(campo);
-        if (valor == null){
+        if (valor == null) {
             throw new PersistenciaException("Campo obrigatório ausente no arquivo: " + campo);
         }
         return valor;
     }
 
-    private static String escapar(String v){
-        return v.replace("\\", "\\\\").replace("\r", "").replace("\n", "\\n");
+    private static String escapar(String valor) {
+        return valor.replace("\\", "\\\\").replace("\r", "").replace("\n", "\\n");
     }
 
-    private static String desescapar(String v){
+    private static String desescapar(String valor) {
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < v.length(); i++){
-            char c = v.charAt(i);
-            if (c == '\\' && i + 1 < v.length()){
-                char proximo = v.charAt(++i);
+        for (int i = 0; i < valor.length(); i++) {
+            char c = valor.charAt(i);
+            if (c == '\\' && i + 1 < valor.length()) {
+                char proximo = valor.charAt(++i);
                 sb.append(proximo == 'n' ? '\n' : proximo);
-            } else{
+            } else {
                 sb.append(c);
             }
         }
