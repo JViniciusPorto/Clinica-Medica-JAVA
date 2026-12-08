@@ -327,6 +327,51 @@ public class UsuarioRepository {
         }
     }
 
+    public List<Medico> listarTodosMedicos() throws IOException {
+
+        inicializarArquivos();
+
+        List<String> registros = Files.readAllLines(arquivoIndice,StandardCharsets.UTF_8);
+
+        List<Medico> medicos = new ArrayList<>();
+
+        for (String registro : registros) {
+
+            String[] dadosIndice = registro.split(";", -1);
+
+            if (dadosIndice.length != 4) {
+                throw new IOException("Registro inválido no índice de usuários.");
+            }
+
+            String tipoUsuario = dadosIndice[3];
+
+            if (!tipoUsuario.equals("medico")) {
+                continue;
+            }
+
+            String cpf = dadosIndice[2];
+
+            Path arquivoDados = diretorioMedicos.resolve(cpf).resolve("dados.txt");
+
+            if (Files.notExists(arquivoDados) || !Files.isRegularFile(arquivoDados)) {
+                throw new IOException("Arquivo de dados do médico não encontrado para o CPF " + cpf + ".");
+            }
+
+            Usuario usuario = reconstruirUsuario(
+                    lerDadosGerais(arquivoDados),
+                    dadosIndice
+            );
+
+            if (!(usuario instanceof Medico medico)) {
+                throw new IOException("O registro identificado como médico não corresponde aos dados armazenados.");
+            }
+
+            medicos.add(medico);
+        }
+
+        return List.copyOf(medicos);
+    }
+
     private void inicializarArquivos() throws IOException {
 
         Files.createDirectories(diretorioMedicos);
