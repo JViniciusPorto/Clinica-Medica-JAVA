@@ -46,13 +46,8 @@ public class Consulta {
                 validarDadosMedicos(sintomas, diagnostico, tratamento, medicamentos, exames, observacoes);
            } else if (sintomas != null || diagnostico != null || tratamento != null
                     || medicamentos != null || exames != null || observacoes != null) {
-<<<<<<< HEAD
                 throw new DadosInvalidosException(
                     "Consultas não realizadas não devem possuir dados clínicos.");
-=======
-                throw new DadosInvalidosException(
-                        "Consultas não realizadas não devem possuir dados clínicos.");
->>>>>>> origin/arthur
            }
            this.data = data;
            this.estado = estado;
