@@ -5,6 +5,8 @@ import java.util.ArrayDeque;
 import java.util.Queue;
 
 import clinica_medica.exceptions.DadosInvalidosException;
+import clinica_medica.exceptions.EspecialidadeErradaException;
+import clinica_medica.model.enums.PlanoSaude;
 
 public class ListaEspera {
 
@@ -29,6 +31,11 @@ public class ListaEspera {
     public void adicionarPaciente(Paciente paciente) {
         if (paciente == null) {
             throw new DadosInvalidosException("Paciente não informado!");
+        }
+
+        if (paciente.getPlanoSaude() != PlanoSaude.NAO_TENHO && !medico.aceitaPlano(paciente.getPlanoSaude())) {
+            throw new EspecialidadeErradaException(
+                "Este médico não atende o plano de saúde do paciente!");
         }
 
         if (contemPaciente(paciente)) {
