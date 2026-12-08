@@ -47,7 +47,7 @@ public class Consulta {
            } else if (sintomas != null || diagnostico != null || tratamento != null
                     || medicamentos != null || exames != null || observacoes != null) {
                 throw new DadosInvalidosException(
-                    "Consultas não realizadas não devem possuir dados clínicos.");
+                        "Consultas não realizadas não devem possuir dados clínicos.");
            }
            this.data = data;
            this.estado = estado;
@@ -66,8 +66,8 @@ public class Consulta {
         this.paciente = paciente;
         this.valorCobrado = valorCobrado;
     }
-    
-    
+
+
     public Medico getMedico() {
         return medico;
     }
@@ -142,6 +142,18 @@ public class Consulta {
         }
     }
 
+    /**
+     * Reverte um cancelamento quando a persistência da alteração falha.
+     * Não deve ser utilizado como operação normal do sistema.
+     */
+    public void desfazerCancelamento() {
+        if (estado != EstadoConsulta.CANCELADA) {
+            throw new ConsultaInvalidaException(
+                    "Somente uma consulta cancelada pode ter o cancelamento desfeito!");
+        }
+        estado = EstadoConsulta.AGENDADA;
+    }
+
     public void cancelarConsulta(){
         if(estado == EstadoConsulta.AGENDADA){
             estado = EstadoConsulta.CANCELADA;
@@ -171,6 +183,13 @@ public class Consulta {
         this.avaliacao = avaliacao;
     }
 
+    void desassociarAvaliacao(Avaliacao avaliacao) {
+        if (avaliacao == null || this.avaliacao != avaliacao) {
+            throw new DadosInvalidosException("A avaliação informada não está associada a esta consulta.");
+        }
+
+        this.avaliacao = null;
+    }
 
     private void validarDadosMedicos(String sintomas, String diagnostico, String tratamento, String medicamentos, String exames, String observacoes){
         if(sintomas == null || sintomas.isBlank()){
@@ -209,7 +228,7 @@ public class Consulta {
             throw new DadosInvalidosException("Paciente não informado!");
         }
     }
-    
+
     private void validarData(LocalDate data){
         if(data == null){
             throw new DadosInvalidosException("Data não informada!");
