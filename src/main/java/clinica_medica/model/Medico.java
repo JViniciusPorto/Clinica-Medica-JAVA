@@ -106,6 +106,24 @@ public class Medico extends Usuario{
         avaliacoesRecebidas.add(avaliacao);
     }
 
+
+    public void reverterAdicaoAvaliacao(Avaliacao avaliacao) {
+        if (avaliacao == null) {
+            throw new DadosInvalidosException("Nenhuma avaliação informada!");
+        }
+
+        if (!this.equals(avaliacao.getConsulta().getMedico())) {
+            throw new DadosInvalidosException("Essa avaliação não pertence a este médico!");
+        }
+
+        if (!avaliacoesRecebidas.contains(avaliacao)) {
+            throw new DadosInvalidosException("A avaliação não está registrada para este médico.");
+        }
+
+        avaliacao.getConsulta().desassociarAvaliacao(avaliacao);
+        avaliacoesRecebidas.remove(avaliacao);
+    }
+
     public BigDecimal getValorBase() {
         return valorBase;
     }
