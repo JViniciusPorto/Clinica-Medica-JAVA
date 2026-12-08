@@ -45,14 +45,54 @@ public class ConsultaRepository {
         int indice = localizarIndice(consulta);
         Consulta anterior = indice >= 0 ? consultas.get(indice) : null;
 
-        if (indice >= 0) consultas.set(indice, consulta);
-        else consultas.add(consulta);
+        if (indice >= 0) {
+            Consulta atual = consultas.get(indice);
+            //antes de salvar o objeto verifica se há dois objetos diferentes com os mesmos dados
+            if (atual != consulta) {
+                throw new IllegalArgumentException("Já existe uma consulta cadastrada com esses dados.");
+            }
+
+            gravarTudo();
+            return;
+        }
+
+        consultas.add(consulta);
 
         try {
             gravarTudo();
         } catch (RuntimeException e) {
             if (indice >= 0) consultas.set(indice, anterior);
             else consultas.remove(consulta);
+            throw e;
+        }
+    }
+
+    /**
+     * Remove uma consulta recém-inserida para compensar uma operação composta
+     * que falhou (por exemplo, promoção da lista de espera).
+     *
+     * Não deve ser usado para cancelar consultas: cancelamentos devem
+     * preservar o histórico e alterar o estado para CANCELADA.
+     */
+    public synchronized void remover(Consulta consulta) {
+        Objects.requireNonNull(consulta, "Consulta não informada.");
+
+        int indice = localizarIndice(consulta);
+        if (indice < 0) {
+            return;
+        }
+
+        Consulta armazenada = consultas.get(indice);
+        if (armazenada != consulta) {
+            throw new IllegalArgumentException(
+                    "A consulta informada não é a mesma instância armazenada.");
+        }
+
+        consultas.remove(indice);
+        try {
+            gravarTudo();
+        } catch (RuntimeException e) {
+            consultas.add(indice, armazenada);
             throw e;
         }
     }
