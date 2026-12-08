@@ -138,7 +138,7 @@ public abstract class Usuario {
 
         if (senha == null || !senha.matches(regex)) {
             throw new DadosInvalidosException(
-                "A senha deve conter pelo menos 8 caracteres!"
+                "A senha deve conter pelo menos 8 caracteres,\ncontendo letras maiúsculas e minúsculas, digitos de 0 a 9,\n e caracteres especiais [@#$%&*!?_-]!"
             );
         }
     }
