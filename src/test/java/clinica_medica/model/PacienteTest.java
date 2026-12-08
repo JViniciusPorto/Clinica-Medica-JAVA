@@ -53,7 +53,7 @@ public class PacienteTest {
     @DisplayName("Caso Limite: Verifica se a exceção é lançada, caso a data de nascimento seja superior a data atual") 
     void deveLancarExcecaoCasoDataNascimentoForSuperiorDataAtual(){
         DadosInvalidosException excecao = assertThrows(DadosInvalidosException.class, 
-            () -> paciente.alterarDataNascimento(LocalDate.of(2026,12,06))
+            () -> paciente.alterarDataNascimento(LocalDate.of(2026,12,31))
         );
         assertEquals("Data de nascimento inválida!", excecao.getMessage());
     }
