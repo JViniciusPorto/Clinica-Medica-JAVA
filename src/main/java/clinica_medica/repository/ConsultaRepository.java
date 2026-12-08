@@ -55,7 +55,7 @@ public class ConsultaRepository {
             gravarTudo();
             return;
         }
-        
+
         consultas.add(consulta);
 
         try {
@@ -63,6 +63,36 @@ public class ConsultaRepository {
         } catch (RuntimeException e) {
             if (indice >= 0) consultas.set(indice, anterior);
             else consultas.remove(consulta);
+            throw e;
+        }
+    }
+
+    /**
+     * Remove uma consulta recém-inserida para compensar uma operação composta
+     * que falhou (por exemplo, promoção da lista de espera).
+     *
+     * Não deve ser usado para cancelar consultas: cancelamentos devem
+     * preservar o histórico e alterar o estado para CANCELADA.
+     */
+    public synchronized void remover(Consulta consulta) {
+        Objects.requireNonNull(consulta, "Consulta não informada.");
+
+        int indice = localizarIndice(consulta);
+        if (indice < 0) {
+            return;
+        }
+
+        Consulta armazenada = consultas.get(indice);
+        if (armazenada != consulta) {
+            throw new IllegalArgumentException(
+                    "A consulta informada não é a mesma instância armazenada.");
+        }
+
+        consultas.remove(indice);
+        try {
+            gravarTudo();
+        } catch (RuntimeException e) {
+            consultas.add(indice, armazenada);
             throw e;
         }
     }
