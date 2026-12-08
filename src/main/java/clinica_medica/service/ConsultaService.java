@@ -8,7 +8,7 @@ import java.util.Iterator;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Queue;
-
+import clinica_medica.model.Conta;
 import clinica_medica.exceptions.ConsultaInvalidaException;
 import clinica_medica.exceptions.DadosInvalidosException;
 import clinica_medica.exceptions.EspecialidadeErradaException;
@@ -22,9 +22,9 @@ import clinica_medica.repository.ConsultaRepository;
 import clinica_medica.repository.ListaEsperaRepository;
 
 /**
- * Coordena o agendamento e o cancelamento de consultas.
- * A realização da consulta ficará com os métodos que serão incorporados
- * posteriormente pelo colega responsável pelo AtendimentoService.
+ * Coordena o ciclo de vida das consultas: agendamento, cancelamento
+ * (com promoção da lista de espera) e realização (registro das informações
+ * clínicas e geração da conta, quando o paciente não tem plano).
  */
 public class ConsultaService {
 
@@ -34,18 +34,18 @@ public class ConsultaService {
     private final ConsultaRepository consultas;
     private final ListaEsperaRepository listasEspera;
     private final NotificacaoService notificacoes;
+    private final ContaService contas;
 
-    public ConsultaService(
-            ConsultaRepository consultas,
-            ListaEsperaRepository listasEspera,
-            NotificacaoService notificacoes) {
 
-        this.consultas = Objects.requireNonNull(
-                consultas, "ConsultaRepository não informado.");
-        this.listasEspera = Objects.requireNonNull(
-                listasEspera, "ListaEsperaRepository não informado.");
-        this.notificacoes = Objects.requireNonNull(
-                notificacoes, "NotificacaoService não informado.");
+        public ConsultaService(ConsultaRepository consultas, ListaEsperaRepository listasEspera, NotificacaoService notificacoes) {
+            this(consultas, listasEspera, notificacoes, null);
+    }
+
+    public ConsultaService(ConsultaRepository consultas, ListaEsperaRepository listasEspera, NotificacaoService notificacoes, ContaService contas) {
+        this.consultas = Objects.requireNonNull(consultas, "ConsultaRepository não informado.");
+        this.listasEspera = Objects.requireNonNull(listasEspera, "ListaEsperaRepository não informado.");
+        this.notificacoes = Objects.requireNonNull(notificacoes, "NotificacaoService não informado.");
+        this.contas = contas;
     }
 
     /**
@@ -136,6 +136,62 @@ public class ConsultaService {
         }
 
         return promoverPrimeiroDaFila(medico, data);
+    }
+
+        /**
+     * Realiza uma consulta agendada, registrando as informações clínicas.
+     * Persiste a consulta atualizada e gera a conta quando o paciente não tem plano.
+     *
+     * @return Optional com a conta gerada, ou Optional.empty() quando o paciente
+     *         tem plano de saúde e não precisa pagar.
+     */
+    public Optional<Conta> realizarConsulta(
+            Medico medico, Paciente paciente, LocalDate data,
+            String sintomas, String diagnostico, String tratamento,
+            String medicamentos, String exames, String observacoes) {
+
+        if (medico == null || paciente == null || data == null) {
+            throw new DadosInvalidosException(
+                    "Médico, paciente ou data não informados!");
+        }
+
+        if (contas == null) {
+            throw new IllegalStateException(
+                    "ContaService não foi informado ao ConsultaService.");
+        }
+
+        Consulta consulta = consultas.buscar(
+                medico.getCPF(), paciente.getCPF(), data);
+
+        if (consulta == null) {
+            throw new ConsultaInvalidaException("Consulta não encontrada!");
+        }
+
+        // A própria entidade valida os campos clínicos e impede realizar
+        // consultas canceladas ou já realizadas.
+        consulta.realizarConsulta(
+                sintomas, diagnostico, tratamento, medicamentos, exames, observacoes);
+
+        try {
+            consultas.salvar(consulta);
+        } catch (RuntimeException e) {
+            // O repositório mantém a mesma referência em memória: desfaz o objeto também.
+            consulta.desfazerRealizacao();
+            throw e;
+        }
+
+        try {
+            return contas.gerarContaSeNecessario(consulta);
+        } catch (RuntimeException erro) {
+            // Compensação: sem conta, a consulta volta a AGENDADA, em memória e no arquivo.
+            consulta.desfazerRealizacao();
+            try {
+                consultas.salvar(consulta);
+            } catch (RuntimeException falhaRollback) {
+                erro.addSuppressed(falhaRollback);
+            }
+            throw erro;
+        }
     }
 
     private Optional<Consulta> promoverPrimeiroDaFila(Medico medico, LocalDate data) {

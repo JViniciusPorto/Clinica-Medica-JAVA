@@ -148,9 +148,21 @@ public class Consulta {
      */
     public void desfazerCancelamento() {
         if (estado != EstadoConsulta.CANCELADA) {
-            throw new ConsultaInvalidaException(
-                    "Somente uma consulta cancelada pode ter o cancelamento desfeito!");
+            throw new ConsultaInvalidaException( "Somente uma consulta cancelada pode ter o cancelamento desfeito!");
         }
+        estado = EstadoConsulta.AGENDADA;
+    }
+
+    public void desfazerRealizacao() {
+        if (estado != EstadoConsulta.REALIZADA) {
+            throw new ConsultaInvalidaException( "Somente uma consulta realizada pode ter a realização desfeita!");
+        }
+        sintomas = null;
+        diagnostico = null;
+        tratamento = null;
+        medicamentos = null;
+        exames = null;
+        observacoes = null;
         estado = EstadoConsulta.AGENDADA;
     }
 
