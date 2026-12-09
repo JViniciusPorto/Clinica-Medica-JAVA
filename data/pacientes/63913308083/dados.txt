@@ -1,0 +1,7 @@
+nomeUsuario=José Vinícius Gomes Porto
+email=vinicius@gmail.com
+CPF=63913308083
+telefone=41987826828
+genero=MASCULINO
+dataNascimento=2007-10-19
+planoSaude=BRADESCO

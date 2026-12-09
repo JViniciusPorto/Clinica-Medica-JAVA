@@ -1,0 +1,7 @@
+nomeUsuario=Arthur da Silva Almeida
+email=arthur123@gmail.com
+CPF=92914272090
+telefone=85989860278
+genero=MASCULINO
+dataNascimento=2007-07-16
+planoSaude=HAPVIDA

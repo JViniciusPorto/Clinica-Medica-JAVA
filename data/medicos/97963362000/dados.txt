@@ -1,0 +1,8 @@
+nomeUsuario=Márcio da Silva Almeida
+email=marcio@gmail.com
+CPF=97963362000
+telefone=96973082537
+genero=MASCULINO
+especialidade=Geriatria
+planosAceitos=BRADESCO,NAO_TENHO,SULAMERICA
+valorBase=250

@@ -1,0 +1,8 @@
+nomeUsuario=Sebastião Nunes Mendes
+email=sebastiao@gmail.com
+CPF=20918292000
+telefone=64986388835
+genero=MASCULINO
+especialidade=Pediatria
+planosAceitos=BRADESCO,HAPVIDA,IPM,NAO_TENHO,SULAMERICA,UNIMED
+valorBase=170

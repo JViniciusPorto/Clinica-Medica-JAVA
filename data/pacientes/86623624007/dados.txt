@@ -1,0 +1,7 @@
+nomeUsuario=Gabriel Ferreira
+email=gabriel@gmail.com
+CPF=86623624007
+telefone=94987454348
+genero=MASCULINO
+dataNascimento=2006-10-20
+planoSaude=SULAMERICA

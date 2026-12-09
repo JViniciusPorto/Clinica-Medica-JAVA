@@ -1,0 +1,8 @@
+nomeUsuario=Ricardo Lopez Oliveira
+email=ricardo@gmail.com
+CPF=96148495090
+telefone=55975783564
+genero=MASCULINO
+especialidade=Geriatria
+planosAceitos=NAO_TENHO,SULAMERICA,UNIMED
+valorBase=190

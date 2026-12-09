@@ -1,0 +1,307 @@
+/* =====================================================================
+   VidaPlena — Clínica Médica · Estilos JavaFX
+   Todas as cores ficam nas variáveis de .root: para ajustar a identidade
+   visual basta trocar os valores aqui (um único lugar).
+   ===================================================================== */
+
+.root {
+    -cor-primaria: #0B6B8A;
+    -cor-primaria-escura: #084B63;
+    -cor-primaria-clara: #E3F1F6;
+    -cor-acao-final: #2BA58A;
+    -cor-acao-final-escura: #23917A;
+    -cor-menta-clara: #E1F4EE;
+    -cor-fundo: #F3F7F9;
+    -cor-linha: #D9E3E8;
+    -cor-texto: #17313D;
+    -cor-texto-2: #5B7280;
+    -cor-desabilitado: #9AAAB3;
+    -cor-estrela: #F2B01E;
+    -cor-sucesso: #1E8E5A;
+    -cor-sucesso-bg: #E0F3E9;
+    -cor-alerta: #B7791F;
+    -cor-alerta-bg: #FBF0DA;
+    -cor-erro: #C53B3B;
+    -cor-erro-bg: #FBE5E5;
+    -cor-info: #2F6FB5;
+    -cor-info-bg: #E4EEF9;
+
+    -fx-font-family: "Inter", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", sans-serif;
+    -fx-font-size: 14px;
+    -fx-text-fill: -cor-texto;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.label { -fx-text-fill: -cor-texto; }
+
+.tela-fundo { -fx-background-color: -cor-fundo; }
+
+/* ---------- tipografia ---------- */
+.titulo-tela { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -cor-primaria-escura; }
+.titulo-centralizado { -fx-alignment: center; -fx-text-alignment: center; }
+.titulo-grande { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: -cor-primaria-escura; }
+.titulo-secao { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -cor-primaria-escura; }
+.titulo-card { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -cor-primaria-escura; }
+.legenda { -fx-font-size: 12px; -fx-text-fill: -cor-texto-2; }
+.vazio-titulo { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -cor-texto; }
+.texto-sucesso { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -cor-sucesso; }
+.medico-nome { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -cor-texto; }
+.medico-especialidade { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -cor-primaria; }
+.perfil-nome { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: -cor-primaria-escura; }
+.nota-valor { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -cor-texto; }
+.nota-gigante { -fx-font-size: 52px; -fx-font-weight: bold; -fx-text-fill: -cor-primaria-escura; }
+.nota-descricao { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -cor-texto; }
+.valor-destaque { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -cor-primaria-escura; }
+.data-destaque { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -cor-texto; }
+.indicador-valor { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -cor-primaria-escura; }
+.estatistica-valor { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: -cor-primaria-escura; }
+.especialidade-nome { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -cor-texto; }
+.texto-avaliacao { -fx-font-size: 13px; -fx-text-fill: -cor-texto; }
+.resumo-valor { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -cor-texto; }
+.resumo-texto { -fx-font-size: 13px; -fx-text-fill: -cor-texto; }
+.prontuario-data { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -cor-primaria-escura; }
+.posicao-fila { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: -cor-alerta; -fx-background-color: -cor-alerta-bg; -fx-border-color: -cor-alerta; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8 14; }
+.grupo-titulo { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: -cor-texto-2; -fx-padding: 6 0 0 2; }
+.notificacao-titulo { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -cor-texto; }
+
+/* ---------- barra lateral ---------- */
+.sidebar { -fx-background-color: -cor-primaria-escura; }
+.logo-marca { -fx-background-color: -cor-acao-final; -fx-background-radius: 12; }
+.logo-nome { -fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: white; }
+.logo-sub { -fx-font-size: 9px; -fx-font-weight: bold; -fx-text-fill: #9CC3D1; }
+.menu-item { -fx-padding: 12 14; -fx-background-radius: 10; -fx-background-color: transparent; }
+.menu-item:hover { -fx-background-color: rgba(255,255,255,0.08); }
+.menu-item-ativo, .menu-item-ativo:hover { -fx-background-color: rgba(255,255,255,0.14); -fx-border-color: transparent transparent transparent -cor-acao-final; -fx-border-width: 0 0 0 3; -fx-border-radius: 10; }
+.menu-texto { -fx-font-size: 14px; -fx-text-fill: #B7D1DB; }
+.menu-texto-ativo { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white; }
+.menu-area { -fx-font-size: 11px; -fx-text-fill: #8FB6C4; }
+
+/* ---------- barra superior ---------- */
+.topbar { -fx-background-color: white; -fx-border-color: transparent transparent -cor-linha transparent; -fx-border-width: 0 0 1 0; }
+.topbar-titulo { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -cor-primaria-escura; }
+.usuario-nome { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -cor-texto; }
+.usuario-sub { -fx-font-size: 12px; -fx-text-fill: -cor-texto-2; }
+.sino-contador { -fx-background-color: -cor-erro; -fx-background-radius: 10; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 1 5; -fx-min-width: 17; -fx-alignment: center; }
+
+/* ---------- conteúdo e rolagem ---------- */
+.conteudo, .conteudo-scroll, .conteudo-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.conteudo-scroll.tela-fundo, .conteudo-scroll.tela-fundo > .viewport { -fx-background-color: -cor-fundo; }
+.scroll-bar:vertical { -fx-pref-width: 12; -fx-background-color: transparent; }
+.scroll-bar:horizontal { -fx-pref-height: 12; -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: #C3D2D9; -fx-background-radius: 6; -fx-background-insets: 2; }
+.scroll-bar .track, .scroll-bar .track-background { -fx-background-color: transparent; -fx-border-color: transparent; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-padding: 0; -fx-pref-height: 0; -fx-pref-width: 0; -fx-background-color: transparent; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-padding: 0; -fx-shape: ""; }
+
+/* ---------- cards ---------- */
+.card { -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: -cor-linha; -fx-border-radius: 12; -fx-effect: dropshadow(gaussian, rgba(8,75,99,0.10), 10, 0, 0, 2); }
+.card-login { -fx-effect: dropshadow(gaussian, rgba(8,75,99,0.16), 24, 0, 0, 6); }
+.card-cadastro { -fx-effect: dropshadow(gaussian, rgba(8,75,99,0.14), 20, 0, 0, 4); }
+.icone-caixa { -fx-background-color: -cor-primaria-clara; -fx-background-radius: 12; }
+.icone-caixa-menta { -fx-background-color: -cor-menta-clara; -fx-background-radius: 10; }
+.icone-caixa-sucesso { -fx-background-color: -cor-sucesso-bg; -fx-background-radius: 22; }
+.card-especialidade { -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: -cor-linha; -fx-border-radius: 12; -fx-padding: 8 18 8 8; -fx-effect: dropshadow(gaussian, rgba(8,75,99,0.08), 8, 0, 0, 1); }
+.card-especialidade:hover { -fx-border-color: -cor-primaria; -fx-background-color: -cor-primaria-clara; }
+.divisor { -fx-background-color: -cor-linha; -fx-min-height: 1; -fx-pref-height: 1; -fx-max-height: 1; }
+
+/* ---------- botões ---------- */
+.btn { -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 11 20; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand; -fx-min-height: 44; }
+.btn-primario { -fx-background-color: -cor-primaria; -fx-text-fill: white; }
+.btn-primario:hover { -fx-background-color: -cor-primaria-escura; }
+.btn-secundario { -fx-background-color: white; -fx-border-color: -cor-primaria; -fx-text-fill: -cor-primaria; }
+.btn-secundario:hover { -fx-background-color: -cor-primaria-clara; }
+.btn-perigo { -fx-background-color: white; -fx-border-color: -cor-erro; -fx-text-fill: -cor-erro; }
+.btn-perigo:hover { -fx-background-color: -cor-erro-bg; }
+.btn-perigo:disabled { -fx-background-color: #E8EEF1; -fx-border-color: transparent; -fx-text-fill: -cor-desabilitado; -fx-opacity: 1; }
+.btn-final { -fx-background-color: -cor-acao-final; -fx-text-fill: white; }
+.btn-final:hover { -fx-background-color: -cor-acao-final-escura; }
+.btn-escuro { -fx-background-color: -cor-primaria-escura; -fx-text-fill: white; }
+.btn-escuro:hover { -fx-background-color: #06384B; }
+.btn-texto { -fx-background-color: transparent; -fx-text-fill: -cor-primaria; -fx-padding: 6 8; -fx-min-height: 0; }
+.btn-texto:hover { -fx-underline: true; }
+.btn:disabled { -fx-opacity: 0.6; }
+
+/* ---------- campos ---------- */
+.campo-rotulo { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: -cor-texto; }
+.campo-entrada { -fx-background-color: white; -fx-background-radius: 10; -fx-border-color: -cor-linha; -fx-border-radius: 10; -fx-padding: 0 14; -fx-min-height: 46; -fx-pref-height: 46; }
+.campo-entrada:disabled { -fx-background-color: #EEF3F5; -fx-opacity: 1; }
+.campo-foco { -fx-border-color: -cor-primaria; -fx-border-width: 1.5; }
+.campo-invalido { -fx-border-color: -cor-erro; -fx-border-width: 1.5; }
+.campo-interno, .campo-interno:focused { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; -fx-text-fill: -cor-texto; -fx-prompt-text-fill: -cor-desabilitado; -fx-highlight-fill: -cor-primaria-clara; -fx-highlight-text-fill: -cor-texto; }
+.campo-valor { -fx-font-weight: bold; }
+.prefixo-valor { -fx-font-weight: bold; -fx-text-fill: -cor-texto-2; }
+.campo-erro-texto { -fx-font-size: 12px; -fx-text-fill: -cor-erro; }
+.campo-informativo { -fx-background-color: #EEF3F5; -fx-background-radius: 10; -fx-border-color: -cor-linha; -fx-border-radius: 10; -fx-padding: 0 14; -fx-min-height: 46; -fx-text-fill: -cor-texto-2; }
+.campo-desabilitado { -fx-text-fill: -cor-texto-2; }
+
+.combo-box, .date-picker { -fx-background-color: white; -fx-background-radius: 10; -fx-border-color: -cor-linha; -fx-border-radius: 10; -fx-min-height: 46; -fx-pref-height: 46; }
+.combo-box:focused, .date-picker:focused { -fx-border-color: -cor-primaria; }
+.combo-box.campo-invalido, .date-picker.campo-invalido { -fx-border-color: -cor-erro; }
+.combo-box .arrow-button, .date-picker .arrow-button { -fx-background-color: transparent; }
+.combo-box-base > .text-field, .date-picker > .text-field { -fx-background-color: transparent; -fx-background-insets: 0; -fx-text-fill: -cor-texto; }
+.combo-box .list-cell { -fx-text-fill: -cor-texto; -fx-background-color: transparent; -fx-padding: 0 8; }
+.combo-box-popup > .list-view { -fx-background-color: white; -fx-border-color: -cor-linha; -fx-border-radius: 8; -fx-background-radius: 8; }
+.combo-box-popup .list-cell:filled:hover, .combo-box-popup .list-cell:filled:selected { -fx-background-color: -cor-primaria-clara; -fx-text-fill: -cor-texto; }
+
+.text-area { -fx-background-color: white; -fx-background-radius: 10; -fx-border-color: -cor-linha; -fx-border-radius: 10; -fx-control-inner-background: white; -fx-text-fill: -cor-texto; -fx-prompt-text-fill: -cor-desabilitado; }
+.text-area .content { -fx-background-color: white; -fx-background-radius: 10; }
+.text-area:focused { -fx-border-color: -cor-primaria; }
+.text-area.campo-invalido { -fx-border-color: -cor-erro; }
+
+.check-box .box, .check-plano .box { -fx-background-color: white; -fx-border-color: #A9BAC2; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 4; }
+.check-box:selected .box { -fx-background-color: -cor-primaria; -fx-border-color: -cor-primaria; }
+.check-box .mark { -fx-background-color: white; }
+.check-box:disabled { -fx-opacity: 0.45; }
+.check-box > .label { -fx-text-fill: -cor-texto; }
+
+/* ---------- cartões de seleção (rádio estilizado) ---------- */
+.cartao-selecao { -fx-background-color: white; -fx-border-color: -cor-linha; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 12 14; -fx-alignment: center-left; -fx-cursor: hand; -fx-min-height: 50; }
+.cartao-selecao:hover { -fx-border-color: -cor-primaria; }
+.cartao-selecao:selected { -fx-background-color: -cor-primaria-clara; -fx-border-color: -cor-primaria; -fx-border-width: 1.5; }
+.cartao-titulo { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -cor-texto; }
+.radio-indicador { -fx-background-color: white; -fx-border-color: #9AAAB3; -fx-border-width: 1.5; -fx-border-radius: 10; -fx-background-radius: 10; }
+.radio-miolo { -fx-background-color: transparent; -fx-background-radius: 5; -fx-min-width: 10; -fx-min-height: 10; -fx-max-width: 10; -fx-max-height: 10; }
+.cartao-selecao:selected .radio-indicador { -fx-border-color: -cor-primaria; }
+.cartao-selecao:selected .radio-miolo { -fx-background-color: -cor-primaria; }
+
+/* ---------- chips, abas ---------- */
+.chip { -fx-background-color: white; -fx-border-color: -cor-linha; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 3 10; -fx-font-size: 11px; -fx-text-fill: -cor-texto-2; }
+.chip-destaque { -fx-background-color: -cor-primaria-clara; -fx-border-color: -cor-primaria; -fx-text-fill: -cor-primaria; -fx-font-weight: bold; }
+.chip-mais { -fx-font-size: 11px; -fx-text-fill: -cor-texto-2; -fx-padding: 3 4; }
+.chip-filtro { -fx-background-color: white; -fx-border-color: -cor-linha; -fx-border-radius: 16; -fx-background-radius: 16; -fx-padding: 6 16; -fx-font-size: 12px; -fx-text-fill: -cor-texto-2; -fx-cursor: hand; }
+.chip-filtro:hover { -fx-border-color: -cor-primaria; }
+.chip-filtro:selected { -fx-background-color: -cor-primaria-clara; -fx-border-color: -cor-primaria; -fx-text-fill: -cor-primaria; -fx-font-weight: bold; }
+
+.abas { -fx-border-color: transparent transparent -cor-linha transparent; -fx-border-width: 0 0 1 0; }
+.aba { -fx-background-color: transparent; -fx-background-radius: 0; -fx-border-color: transparent transparent transparent transparent; -fx-border-width: 0 0 3 0; -fx-padding: 12 10; -fx-font-size: 14px; -fx-text-fill: -cor-texto-2; -fx-cursor: hand; }
+.aba:hover { -fx-text-fill: -cor-primaria; }
+.aba:selected { -fx-border-color: transparent transparent -cor-primaria transparent; -fx-text-fill: -cor-primaria; -fx-font-weight: bold; }
+
+/* ---------- badges, banners, blocos ---------- */
+.badge { -fx-background-radius: 14; -fx-border-radius: 14; -fx-padding: 4 10; -fx-border-width: 1; }
+.badge-texto { -fx-font-size: 11px; -fx-font-weight: bold; }
+.badge-info { -fx-background-color: -cor-info-bg; -fx-border-color: -cor-info; }
+.badge-texto-info { -fx-text-fill: -cor-info; }
+.badge-sucesso { -fx-background-color: -cor-sucesso-bg; -fx-border-color: -cor-sucesso; }
+.badge-texto-sucesso { -fx-text-fill: -cor-sucesso; }
+.badge-alerta { -fx-background-color: -cor-alerta-bg; -fx-border-color: -cor-alerta; }
+.badge-texto-alerta { -fx-text-fill: -cor-alerta; }
+.badge-erro { -fx-background-color: -cor-erro-bg; -fx-border-color: -cor-erro; }
+.badge-texto-erro { -fx-text-fill: -cor-erro; }
+
+.banner { -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-width: 1 1 1 4; -fx-padding: 12 16; }
+.banner-texto { -fx-font-size: 13px; }
+.banner-sucesso { -fx-background-color: -cor-sucesso-bg; -fx-border-color: -cor-sucesso; }
+.banner-texto-sucesso { -fx-text-fill: -cor-sucesso; }
+.banner-alerta { -fx-background-color: -cor-alerta-bg; -fx-border-color: -cor-alerta; }
+.banner-texto-alerta { -fx-text-fill: #7A5212; }
+.banner-erro { -fx-background-color: -cor-erro-bg; -fx-border-color: -cor-erro; }
+.banner-texto-erro { -fx-text-fill: -cor-erro; }
+.banner-info { -fx-background-color: -cor-info-bg; -fx-border-color: -cor-info; }
+.banner-texto-info { -fx-text-fill: -cor-info; }
+.toast { -fx-effect: dropshadow(gaussian, rgba(8,75,99,0.28), 18, 0, 0, 5); -fx-cursor: hand; }
+
+.bloco { -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 1; }
+.bloco-titulo { -fx-font-size: 14px; -fx-font-weight: bold; }
+.bloco-texto { -fx-font-size: 12px; -fx-text-fill: -cor-texto; }
+.bloco-sucesso { -fx-background-color: -cor-sucesso-bg; -fx-border-color: -cor-sucesso; }
+.bloco-titulo-sucesso { -fx-text-fill: -cor-sucesso; }
+.bloco-erro { -fx-background-color: -cor-erro-bg; -fx-border-color: -cor-erro; }
+.bloco-titulo-erro { -fx-text-fill: -cor-erro; }
+.bloco-alerta { -fx-background-color: -cor-alerta-bg; -fx-border-color: -cor-alerta; }
+.bloco-titulo-alerta { -fx-text-fill: -cor-alerta; }
+.bloco-info { -fx-background-color: -cor-info-bg; -fx-border-color: -cor-info; }
+.bloco-titulo-info { -fx-text-fill: -cor-info; }
+
+/* ---------- login e cadastro ---------- */
+.login-logo-nome { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: -cor-primaria-escura; }
+.login-logo-sub { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: -cor-texto-2; }
+.login-titulo { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: -cor-primaria-escura; }
+.etapa-bola { -fx-background-radius: 13; }
+.etapa-atual { -fx-background-color: -cor-primaria; }
+.etapa-concluida { -fx-background-color: -cor-primaria; }
+.etapa-futura { -fx-background-color: #DCE5E9; }
+.etapa-numero { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: white; }
+.etapa-texto { -fx-text-fill: -cor-texto-2; -fx-font-size: 13px; }
+.etapa-texto-ativa { -fx-text-fill: -cor-texto; -fx-font-size: 13px; -fx-font-weight: bold; }
+.etapa-linha { -fx-background-color: -cor-linha; }
+.etapa-linha-ativa { -fx-background-color: -cor-primaria; }
+.faixa-resumo { -fx-background-color: transparent; }
+
+/* ---------- tabela ---------- */
+.tabela { -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: -cor-linha; -fx-border-radius: 12; -fx-effect: dropshadow(gaussian, rgba(8,75,99,0.08), 8, 0, 0, 1); }
+.tabela-cabecalho { -fx-background-color: #EDF3F6; -fx-background-radius: 12 12 0 0; -fx-padding: 12 16; }
+.tabela-cabecalho-texto { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: -cor-texto-2; }
+.tabela-linha { -fx-border-color: -cor-linha transparent transparent transparent; -fx-border-width: 1 0 0 0; }
+.tabela-linha-destaque { -fx-background-color: -cor-primaria-clara; -fx-border-color: -cor-linha transparent transparent -cor-primaria; -fx-border-width: 1 0 0 4; }
+.tabela-nome { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -cor-texto; }
+.tabela-texto { -fx-font-size: 14px; -fx-text-fill: -cor-texto; }
+.tabela-valor { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -cor-texto; }
+
+/* ---------- resumo, dados, seções clínicas ---------- */
+.resumo-linha { -fx-border-color: transparent transparent -cor-linha transparent; -fx-border-width: 0 0 1 0; }
+.dado-caixa { -fx-border-color: transparent transparent -cor-linha transparent; -fx-border-width: 0 0 1 0; }
+.dado-rotulo { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: -cor-texto-2; }
+.dado-valor { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -cor-texto; }
+.selo-edicao { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: -cor-alerta; }
+.secao-clinica { -fx-background-color: #F6F9FA; -fx-background-radius: 8; -fx-border-color: -cor-linha; -fx-border-radius: 8; }
+.secao-clinica-titulo { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: -cor-texto-2; }
+.secao-clinica-texto { -fx-font-size: 13px; -fx-text-fill: -cor-texto; }
+.faixa-valor { -fx-background-color: -cor-primaria-clara; -fx-background-radius: 8; }
+.faixa-medico { -fx-background-color: -cor-primaria-clara; -fx-background-radius: 10; }
+.linha-tempo-ponto { -fx-background-color: #C3D2D9; -fx-background-radius: 7; }
+.linha-tempo-ponto-ativo { -fx-background-color: -cor-primaria; -fx-background-radius: 7; }
+
+/* ---------- notificações ---------- */
+.notificacao:hover { -fx-border-color: -cor-primaria; }
+.notificacao-nao-lida { -fx-border-color: -cor-linha -cor-linha -cor-linha -cor-acao-final; -fx-border-width: 1 1 1 4; }
+.ponto-nao-lida { -fx-background-color: -cor-erro; -fx-background-radius: 5; }
+
+/* ---------- consultas do médico ---------- */
+.posicao-circulo { -fx-background-color: -cor-alerta-bg; -fx-text-fill: -cor-alerta; -fx-font-weight: bold; -fx-background-radius: 20; -fx-min-width: 38; -fx-min-height: 38; -fx-alignment: center; }
+.posicao-circulo-escuro { -fx-background-color: -cor-primaria; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 16; -fx-min-width: 28; -fx-min-height: 28; -fx-alignment: center; }
+.linha-paciente { -fx-background-color: #F6F9FA; -fx-background-radius: 10; -fx-border-color: -cor-linha; -fx-border-radius: 10; }
+.linha-paciente-ok { -fx-background-color: -cor-sucesso-bg; -fx-background-radius: 10; -fx-border-color: -cor-sucesso; -fx-border-radius: 10; }
+.progresso, .progresso-cheio { -fx-pref-height: 12; }
+.progresso .track, .progresso-cheio .track { -fx-background-color: #E4ECEF; -fx-background-radius: 6; -fx-background-insets: 0; -fx-pref-height: 12; }
+.progresso .bar { -fx-background-color: -cor-acao-final; -fx-background-radius: 6; -fx-background-insets: 0; -fx-padding: 6; }
+.progresso-cheio .bar { -fx-background-color: -cor-erro; -fx-background-radius: 6; -fx-background-insets: 0; -fx-padding: 6; }
+.progresso-texto { -fx-font-weight: bold; -fx-text-fill: -cor-texto; }
+
+/* ---------- gráficos ---------- */
+.barra-trilho { -fx-background-color: #EDF3F6; -fx-background-radius: 6; }
+.barra-rotulo { -fx-font-size: 13px; -fx-text-fill: -cor-texto; }
+.barra-valor { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -cor-texto; }
+.barra-mes { -fx-background-color: -cor-primaria; -fx-background-radius: 6; }
+.barra-mes-atual { -fx-background-color: -cor-acao-final; -fx-background-radius: 6; }
+
+/* ---------- modal ---------- */
+.scrim { -fx-background-color: rgba(8,45,60,0.45); }
+.modal { -fx-background-color: white; -fx-background-radius: 14; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 30, 0, 0, 10); }
+.modal-titulo { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: -cor-primaria-escura; }
+
+/* ---------- calendário embutido (agendamento) ---------- */
+.calendario-embutido, .date-picker-popup { -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: -cor-linha; -fx-border-radius: 12; -fx-effect: none; -fx-padding: 8; }
+.date-picker-popup .month-year-pane { -fx-background-color: transparent; }
+.date-picker-popup .spinner .button { -fx-background-color: transparent; }
+.date-picker-popup .spinner .label { -fx-text-fill: -cor-primaria-escura; -fx-font-weight: bold; }
+.date-picker-popup .day-name-cell { -fx-background-color: transparent; -fx-text-fill: -cor-texto-2; -fx-font-size: 11px; -fx-font-weight: bold; }
+.date-picker-popup .week-number-cell { -fx-text-fill: -cor-desabilitado; }
+.date-picker-popup .day-cell { -fx-background-color: transparent; -fx-background-radius: 22; -fx-text-fill: -cor-texto; -fx-min-width: 46; -fx-min-height: 40; -fx-alignment: center; }
+.date-picker-popup .day-cell:hover { -fx-background-color: -cor-primaria-clara; }
+.date-picker-popup .day-cell:today, .date-picker-popup .day-cell.today { -fx-border-color: -cor-primaria; -fx-border-radius: 22; -fx-background-color: white; }
+.date-picker-popup .day-cell:selected, .date-picker-popup .day-cell.selected, .date-picker-popup .day-cell:focused:selected { -fx-background-color: -cor-primaria; -fx-text-fill: white; -fx-border-color: transparent; }
+.date-picker-popup .day-cell:disabled { -fx-text-fill: #B9C6CC; -fx-opacity: 1; -fx-background-color: transparent; }
+.date-picker-popup .previous-month, .date-picker-popup .next-month { -fx-text-fill: -cor-desabilitado; }
+.date-picker-popup .today-button, .date-picker-popup .today-pane { -fx-pref-height: 0; -fx-min-height: 0; -fx-max-height: 0; -fx-padding: 0; -fx-opacity: 0; }
+.legenda-quadro-selecionado { -fx-background-color: -cor-primaria; -fx-background-radius: 7; -fx-min-width: 14; -fx-min-height: 14; }
+.legenda-quadro-hoje { -fx-background-color: white; -fx-border-color: -cor-primaria; -fx-border-radius: 7; -fx-background-radius: 7; -fx-min-width: 14; -fx-min-height: 14; }
+
+.date-picker-popup .day-cell.selected:disabled { -fx-text-fill: white; }
+.date-picker-popup .calendar-grid, .date-picker-popup > .calendar-grid, .date-picker-popup .month-year-pane, .date-picker-popup .day-name-cell, .date-picker-popup .week-number-cell { -fx-background-color: white; -fx-border-color: transparent; }
+.date-picker-popup > *, .date-picker-popup .day-cell { -fx-border-color: transparent; }
+.date-picker-popup .day-cell:today, .date-picker-popup .day-cell.today { -fx-border-color: -cor-primaria; }
+.date-picker-popup .day-cell:selected, .date-picker-popup .day-cell.selected { -fx-border-color: transparent; }
+.check-box, .check-plano { -fx-text-fill: -cor-texto; -fx-font-size: 14px; -fx-cursor: hand; }
+.check-box:disabled { -fx-text-fill: -cor-texto-2; }

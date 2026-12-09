@@ -1,0 +1,8 @@
+nomeUsuario=Olavo Mendes de Oliveira
+email=olavo@gmail.com
+CPF=87808409065
+telefone=99994971542
+genero=MASCULINO
+especialidade=Radiologia
+planosAceitos=BRADESCO,NAO_TENHO,UNIMED
+valorBase=250

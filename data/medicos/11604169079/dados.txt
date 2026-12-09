@@ -1,0 +1,8 @@
+nomeUsuario=Gabriel Peixoto
+email=gabriel.peixoto@aluno.uece.br
+CPF=11604169079
+telefone=95972366123
+genero=MASCULINO
+especialidade=Dermatologia
+planosAceitos=IPM,NAO_TENHO,SULAMERICA
+valorBase=150

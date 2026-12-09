@@ -1,0 +1,13 @@
+90655849009	92914272090	2026-12-14	REALIZADA	130.00	Febre\nTosse\nFalta de ar	Gripe	Repouso	Loratadina\nDipirona	Nenhum	Nenhum	Médico muito atencioso	5
+87808409065	63913308083	2026-12-09	CANCELADA	350.00								
+90655849009	63913308083	2026-12-09	CANCELADA	130.00								
+11604169079	86623624007	2026-12-09	REALIZADA	150	Febre\nDor nas juntas\n	Desgate muscular	Repouso	Dipirona	Nenhum	Se persistir após 3 dias, deve voltar		
+90655849009	41528519027	2026-12-09	AGENDADA	130.00								
+22518521070	41528519027	2026-12-09	AGENDADA	200								
+11604169079	41528519027	2026-12-09	REALIZADA	150	Tosse\nConstipação	Gripe	Ficar em repouso	Benegrip	Nenhum\t	Nenhum		
+22518521070	63129233040	2026-12-09	AGENDADA	200								
+96148495090	63129233040	2026-12-09	AGENDADA	190								
+20918292000	47792003000	2026-12-09	AGENDADA	195.50								
+87808409065	41528519027	2026-12-09	AGENDADA	350.00								
+90655849009	63129233040	2026-12-09	AGENDADA	130.00								
+11604169079	73283814007	2026-12-09	REALIZADA	150	Inchaço na bochecha\nHematomas pelo corpos\nFebre\nVômito	Vasculite cutânea	Repouso\nUso de Compressas	Prednisona	Biópsia de pele\nExame de pele\nHemograma	Deve retornar com os exames o mais rápido possível	Atendimento excelente, mas foi um pouco grosseiro	4

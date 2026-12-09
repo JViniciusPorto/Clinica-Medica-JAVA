@@ -1,0 +1,2 @@
+0bd8ef5a-28f8-44e3-ab93-1de06664002c	41528519027	Uma vaga foi liberada! Sua consulta com Olavo Mendes de Oliveira foi agendada para 09/12/2026.	2026-12-09T08:09:56.546226800	true
+ea7a642e-8fdf-40c7-b3ff-57f0989e186a	63129233040	Uma vaga foi liberada! Sua consulta com Marcelo de Souza Maciel foi agendada para 09/12/2026.	2026-12-09T08:10:06.852125400	false

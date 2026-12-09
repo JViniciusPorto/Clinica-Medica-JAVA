@@ -1,0 +1,17 @@
+arthur123@gmail.com;$2a$12$qKT5tqLQl2Ikn/LQJUy72ODmQQu89qaXt/qRfER.2yUWGgrJqKw9e;92914272090;paciente
+marcelo@gmail.com;$2a$12$iu2zkqMGUflVewj0BQCco.PJVM3UeNfSC/roZJjaA1nl7ApF6f0Ju;90655849009;medico
+vinicius@gmail.com;$2a$12$CrP6zqaYf3znI6mmRO1jmeBndG33Kd57qriS98GdBMOWNxFjXnCjO;63913308083;paciente
+gabriel@gmail.com;$2a$12$b3QEAiK9eOjTyT/X9An4D.7tDpmsCwVu1qjU4UDwnd9jV//3OydLK;86623624007;paciente
+yan@gmail.com;$2a$12$tMpv0adI54gX0DqgyCZSHe6fNlrUd1HJxrBTQ8T1IRakIrRf.rAWS;56756892061;paciente
+gilbert@gmail.com;$2a$12$aRn6xy1Npd0MyqiDoVeMiuZEEHZVpppuOoXWmWpk0rUarG4gkz1wO;15166545010;paciente
+sophia@gmail.com;$2a$12$ULKGJM4uOd4JZfpkI2B5oexoEz1XA0e9sXPypuZk1qR7pw0BDCZoK;22518521070;medico
+pedro@gmail.com;$2a$12$819p3xIRkqdDWx0vAy1iteOoT.wcvrEaK26veQ/YJH46xGmpg.J6C;84589363054;paciente
+gabriel.peixoto@aluno.uece.br;$2a$12$7E4z2HV/KvXH5dj7deLfku0srpv776P1eG40doIt5N6iGufF2oH/y;11604169079;medico
+ana@gmail.com;$2a$12$1waW7D47J22Mgnp.j.h3muW3GZ7sT.UlMisD61fcgxcBqbpfrB1LS;41528519027;paciente
+ricardo@gmail.com;$2a$12$FHVxBe/u2J2/cscxQd47iOv8doXuVwN0A4TiWiSmBiP6ommtK1bau;96148495090;medico
+maria@gmail.com;$2a$12$Pax61AOzZ1.VuXhx2Llck.qBHbTOsCobfYHHAtn7on9ySXXoFc3ui;63129233040;paciente
+marcio@gmail.com;$2a$12$ek/Savzen3NE2aSy02WSLuocbCYmIWDS9/yr1jU/iXpxBNyV2bkXq;97963362000;medico
+enzo@gmail.com;$2a$12$v9Vl9tYFeLorVb0G6uyX0.dRNPbros4R0g7YcGN.uIctpcB7T089.;47792003000;paciente
+sebastiao@gmail.com;$2a$12$Z2RJHmS1BGGpZClb.zN7xefhStPFk/sOR99nQnRnuKuzTwoBXH9c.;20918292000;medico
+olavo@gmail.com;$2a$12$5Us8FluuB78ECH60DUFw7ei/ONqKfqPU2CnxFVqblBqT7pWV6wL6.;87808409065;medico
+roberth@gmail.com;$2a$12$Oi0KsO7DEJOieplXHzBIyO/WgjTOtSCRZKBsthbtLUZHvsO5uAbue;73283814007;paciente

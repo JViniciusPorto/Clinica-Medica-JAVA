@@ -1,0 +1,7 @@
+nomeUsuario=Enzo Miguel Oliveira Chagas
+email=enzo@gmail.com
+CPF=47792003000
+telefone=62967157429
+genero=MASCULINO
+dataNascimento=2016-02-29
+planoSaude=HAPVIDA

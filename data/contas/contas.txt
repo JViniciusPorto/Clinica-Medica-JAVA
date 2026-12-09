@@ -1,0 +1,11 @@
+cpfMedico=11604169079
+cpfPaciente=41528519027
+dataConsulta=2026-12-09
+situacao=PENDENTE
+
+cpfMedico=11604169079
+cpfPaciente=73283814007
+dataConsulta=2026-12-09
+situacao=PAGA
+dataPagamento=2026-12-09
+
