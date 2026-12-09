@@ -52,13 +52,5 @@ public class UsuarioService {
 
     public void encerrarSessao() {
         usuarioAutenticado = null;
-    }
-    
-    public Usuario consultarUsuarioAutenticado() {
-        if (usuarioAutenticado == null) {
-            throw new IllegalStateException("Não há usuário autenticado para realizar esta operação.");
-        }
-
-        return usuarioAutenticado;
-    }
+    } 
 }

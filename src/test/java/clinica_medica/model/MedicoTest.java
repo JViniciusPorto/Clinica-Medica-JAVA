@@ -7,10 +7,12 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Stream;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -191,6 +193,90 @@ public class MedicoTest {
         assertThrows(
             DadosInvalidosException.class, 
             () -> new Medico(nome, email, senha, cpf, telefone, genero, senhaHash, especialidade, planos, valorBase)
+        );
+    }
+
+    @Test
+    @DisplayName("Caso Feliz: Adiciona Corretamente uma avaliação a um médico, no qual a avaliação pertence ao médico")
+    void deveAdicionarAvaliacaoCorretamente(){
+        Medico medico = instanciarMedico();
+        Avaliacao avaliacao = new Avaliacao(instanciarConsulta(), "Muito Bom!", 5);
+        assertDoesNotThrow(
+            () -> medico.adicionarAvaliacao(avaliacao)
+        );
+    }
+    private static Medico instanciarMedico(){
+        Set<PlanoSaude> planos = new HashSet<>();
+        planos.add(PlanoSaude.BRADESCO);
+        planos.add(PlanoSaude.HAPVIDA);
+        BigDecimal valorBase = new BigDecimal("100.0");
+        return new Medico("Arthur", "arthur@gmail.com", "123Abcd!", "31689702044", "85989860278", Genero.MASCULINO, new CardioLogia(), planos, valorBase);
+    }
+
+    private static Paciente instanciarPaciente(){
+        return new Paciente("Arthur", "arthur@gmail.com", "123Abcd!", "31689702044", "85989860278", Genero.MASCULINO, LocalDate.of(2007, 7, 16), PlanoSaude.NAO_TENHO);
+    }
+
+    private static Consulta instanciarConsulta(){
+        Consulta consulta = new Consulta(instanciarMedico(), instanciarPaciente(), LocalDate.of(2026,12,8), new BigDecimal("100.0"));
+        consulta.realizarConsulta("a", "b", "c", "d", "e", "f");
+        return consulta;
+    }
+    //o segundo argumento é inválido quando a avaliação pertence à outro médico
+    //e não que ela esteja sendo instanciada de forma incorreta
+    static Stream<Arguments> avaliacoesInvalidas(){
+        return Stream.of(
+            Arguments.of((Avaliacao)null),
+            Arguments.of(new Avaliacao(instanciarConsulta(), "Muito bom!", 5))
+        );
+    }
+    @ParameterizedTest 
+    @MethodSource("avaliacoesInvalidas")
+    void deveLancarExcecaoQuandoAdicionarAvaliacaoInvalida(Avaliacao avaliacao){
+        Set<PlanoSaude> planos = new HashSet<>();
+        planos.add(PlanoSaude.BRADESCO);
+        planos.add(PlanoSaude.HAPVIDA);
+        BigDecimal valorBase = new BigDecimal("100.0");
+        Medico medico = new Medico("Arthur", "arthur@gmail.com", "123Abcd!", "26810925074", "85989860278", Genero.MASCULINO, new CardioLogia(), planos, valorBase);
+    
+        assertThrows(
+            DadosInvalidosException.class, 
+            () -> medico.adicionarAvaliacao(avaliacao)
+        );
+    }
+
+    @Test 
+    void deveRemoverCorretamenteUmaAvaliacaoDeUmMedico(){
+        Medico medico = instanciarMedico();
+        Avaliacao avaliacao = new Avaliacao(instanciarConsulta(), "Muito Bom!", 5);
+        medico.adicionarAvaliacao(avaliacao);
+        assertDoesNotThrow(
+            () -> medico.reverterAdicaoAvaliacao(avaliacao)
+        );
+    }
+
+    @ParameterizedTest 
+    @MethodSource("avaliacoesInvalidas")
+    void deveImpedirRemocaoDeAvaliacaoQuandoParametroInvalido(Avaliacao avaliacao){
+        Set<PlanoSaude> planos = new HashSet<>();
+        planos.add(PlanoSaude.BRADESCO);
+        planos.add(PlanoSaude.HAPVIDA);
+        BigDecimal valorBase = new BigDecimal("100.0");
+        Medico medico = new Medico("Arthur", "arthur@gmail.com", "123Abcd!", "26810925074", "85989860278", Genero.MASCULINO, new CardioLogia(), planos, valorBase);
+    
+        assertThrows(
+            DadosInvalidosException.class, 
+            () -> medico.reverterAdicaoAvaliacao(avaliacao)
+        );
+    }
+
+    @Test 
+    void deveImpedirRemocaoDeAvaliacaoQuandoAvaliacaoNaoFoiAdicionada(){
+        Medico medico = instanciarMedico();
+        Avaliacao avaliacao = new Avaliacao(instanciarConsulta(), "Muito Bom", 5);
+        assertThrows(
+            DadosInvalidosException.class, 
+            () -> medico.reverterAdicaoAvaliacao(avaliacao)
         );
     }
 }
