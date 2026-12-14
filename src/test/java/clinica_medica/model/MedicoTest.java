@@ -218,7 +218,7 @@ public class MedicoTest {
     }
 
     private static Consulta instanciarConsulta(){
-        Consulta consulta = new Consulta(instanciarMedico(), instanciarPaciente(), LocalDate.of(2026,12,8), new BigDecimal("100.0"));
+        Consulta consulta = new Consulta(instanciarMedico(), instanciarPaciente(), LocalDate.of(2026,12,31), new BigDecimal("100.0"));
         consulta.realizarConsulta("a", "b", "c", "d", "e", "f");
         return consulta;
     }
