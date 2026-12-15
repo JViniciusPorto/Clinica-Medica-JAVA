@@ -16,10 +16,14 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.mindrot.jbcrypt.BCrypt;
 
 import clinica_medica.model.Medico;
@@ -67,7 +71,7 @@ public class UsuarioRepositoryTest {
         Set<PlanoSaude> planos = new HashSet<>();
         planos.add(PlanoSaude.HAPVIDA);
         planos.add(PlanoSaude.BRADESCO);
-        return new Medico("Arthur", "arthur@gmail.com", "123Abcd!", "48551799061", "85989860278", Genero.MASCULINO, especialidade, planos, valorBase);
+        return new Medico("Arthur", "arthur123@gmail.com", "123Abcd!", "39557864044", "85989860278", Genero.MASCULINO, especialidade, planos, valorBase);
     }
 
     @Test 
@@ -394,5 +398,49 @@ public class UsuarioRepositoryTest {
             () -> repositorio.atualizarDadosGeraisUsuario(null)
         );
         assertEquals("Usuário não informado.", excecao.getMessage());
+    }
+
+    @Test
+    void deveRetornarObjetoUsuarioCadastradoPeloCPF() throws IOException{
+        Usuario medico = criarObjetoMedico();
+        String cpfMedico = medico.getCPF();
+        Usuario paciente = criarObjetoPaciente();
+        String cpfPaciente = paciente.getCPF();
+        repositorio.salvarDadosGeraisUsuario(medico);
+        repositorio.salvarDadosGeraisUsuario(paciente);
+        Usuario medicoRecuperado = repositorio.buscarPorCPF(cpfMedico);
+        Usuario pacienteRecuperado = repositorio.buscarPorCPF(cpfPaciente);
+        assertTrue(medicoRecuperado instanceof Medico, "Deveria retornar um objeto da classe Medico");
+        assertTrue(medico.getEmail().equals(medicoRecuperado.getEmail()), "Os objetos deveriam ter a mesma informação");
+        assertTrue(pacienteRecuperado instanceof Paciente, "Deveria retornar um objeto da classe Paciente");
+        assertTrue(paciente.getEmail().equals(pacienteRecuperado.getEmail()), "Os objetos deveriam ter a mesma informação");
+    }
+
+    private static Stream<Arguments> cpfsInvalidos(){
+        return Stream.of(
+            Arguments.of(""),
+            Arguments.of("  "),
+            Arguments.of((String)null)
+        );
+    }
+
+    @ParameterizedTest
+    @MethodSource("cpfsInvalidos")
+    void deveLancarExcecaoAoTentarReconstruirUsuarioComCPFInvalido(String cpf) throws IOException{
+        Usuario usuario = criarObjetoPaciente();
+        repositorio.salvarDadosGeraisUsuario(usuario);
+        IllegalArgumentException excecao = assertThrows(
+            IllegalArgumentException.class, 
+            () -> repositorio.buscarPorCPF(cpf)
+        );
+        assertEquals("CPF não informado.", excecao.getMessage());
+    }
+
+    @Test
+    void deveRetornarNullQuandoUsuarioNaoEstaCadastrado() throws IOException{
+        Usuario usuario = criarObjetoMedico();
+        repositorio.salvarDadosGeraisUsuario(usuario);
+        Usuario usuarioRecuperado = repositorio.buscarPorCPF("98521612028");
+        assertNull(usuarioRecuperado);
     }
 }
