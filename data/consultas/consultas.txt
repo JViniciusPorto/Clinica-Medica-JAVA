@@ -1,0 +1,2 @@
+55351027097	45823932090	2026-12-18	REALIZADA	130.00	Paciente relata dor aguda frequente na região torácica seguida de febre alta e fraqueza	Hipertensão Arterial	Acompanhamento com cardiologista contínuo\n\nRealização de atividade física ao menos 3 vezes na semana\n\nReeducação alimentar	Losartana 50 mg	Eletrocardiograma	Nenhum			NAO_TENHO
+42817029038	45823932090	2026-12-18	AGENDADA	130.00									

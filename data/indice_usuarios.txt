@@ -1,0 +1,3 @@
+marcelo@gmail.com;$2a$12$lPTpIWaMMNFRADE3TvLxPe3FSsvSUDu58a5WeCsYpCfUQaidOf.DW;55351027097;medico
+roberth@gmail.com;$2a$12$Dl.pullkZlB5KVBrbZzxUuTvS43SLtn3vXc5uaAcngc/CzN1gSkdu;45823932090;paciente
+vinicius@gmail.com;$2a$12$EO1lTC...pg/ZMvdqrrgPuaoMh1sdRf42BROg3o65I4Sxu4CyOyLq;42817029038;medico

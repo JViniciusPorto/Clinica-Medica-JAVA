@@ -1,0 +1,8 @@
+nomeUsuario=Vinícius Gomes Porto
+email=vinicius@gmail.com
+CPF=42817029038
+telefone=64971535211
+genero=MASCULINO
+especialidade=CardioLogia
+planosAceitos=HAPVIDA,NAO_TENHO,UNIMED
+valorBase=100

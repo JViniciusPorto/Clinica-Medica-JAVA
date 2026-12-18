@@ -1,0 +1,8 @@
+nomeUsuario=Marcelo de Souza Maciel
+email=marcelo@gmail.com
+CPF=55351027097
+telefone=61988829420
+genero=MASCULINO
+especialidade=CardioLogia
+planosAceitos=BRADESCO,HAPVIDA,NAO_TENHO,UNIMED
+valorBase=100

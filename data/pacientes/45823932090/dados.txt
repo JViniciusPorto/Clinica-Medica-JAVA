@@ -1,0 +1,7 @@
+nomeUsuario=Roberth da Cunha
+email=roberth@gmail.com
+CPF=45823932090
+telefone=47998601540
+genero=MASCULINO
+dataNascimento=2012-05-14
+planoSaude=NAO_TENHO

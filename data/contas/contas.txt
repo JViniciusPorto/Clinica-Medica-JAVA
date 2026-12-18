@@ -1,0 +1,6 @@
+cpfMedico=55351027097
+cpfPaciente=45823932090
+dataConsulta=2026-12-18
+situacao=PAGA
+dataPagamento=2026-12-18
+
